@@ -1,1 +1,266 @@
 
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sanjay & Kunica | Wedding Invitation</title>
+
+<style>
+
+* { box-sizing: border-box; }
+
+body {
+
+  margin: 0;
+
+  min-height: 100vh;
+
+  background: radial-gradient(circle, #702b32, #21090f);
+
+  color: #f5d99c;
+
+  font-family: Georgia, serif;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  text-align: center;
+
+  overflow-x: hidden;
+
+}
+
+.container { width: 100%; padding: 25px; }
+
+h1 { font-size: 38px; font-weight: normal; }
+
+.gold { color: #e9c477; }
+
+.envelope {
+
+  width: 270px;
+
+  height: 175px;
+
+  margin: 65px auto 35px;
+
+  background: #8c2531;
+
+  border: 2px solid #d8ae64;
+
+  position: relative;
+
+  cursor: pointer;
+
+  box-shadow: 0 10px 40px #0008;
+
+}
+
+.flap {
+
+  position: absolute;
+
+  inset: 0;
+
+  background: #b34448;
+
+  clip-path: polygon(0 0, 100% 0, 50% 65%);
+
+  transform-origin: top;
+
+  transition: transform 1s;
+
+  z-index: 2;
+
+}
+
+.seal {
+
+  position: absolute;
+
+  top: 65px;
+
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: 48px;
+
+  height: 48px;
+
+  border-radius: 50%;
+
+  background: #d7ad60;
+
+  color: #651b25;
+
+  display: grid;
+
+  place-items: center;
+
+  font-size: 22px;
+
+  z-index: 3;
+
+}
+
+.envelope.open .flap {
+
+  transform: rotateX(180deg);
+
+}
+
+.invitation {
+
+  display: none;
+
+  border: 2px solid #d9b56e;
+
+  padding: 35px 20px;
+
+  max-width: 440px;
+
+  margin: 25px auto;
+
+  background: linear-gradient(145deg,#48131e,#270b13);
+
+  box-shadow: 0 0 35px #0008;
+
+  animation: reveal 2s ease;
+
+}
+
+.invitation.show { display: block; }
+
+@keyframes reveal {
+
+  from { opacity: 0; transform: translateY(35px); }
+
+  to { opacity: 1; transform: translateY(0); }
+
+}
+
+.invitation h2 { font-size: 35px; font-weight: normal; }
+
+.line { border-top: 1px solid #d9b56e; margin: 22px 0; }
+
+button {
+
+  background: #d9b56e;
+
+  color: #46121c;
+
+  border: 0;
+
+  padding: 14px 24px;
+
+  font-family: Georgia,serif;
+
+  font-size: 15px;
+
+  cursor: pointer;
+
+}
+
+.small { letter-spacing: 3px; font-size: 11px; }
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+  <p class="small">✦ YOU ARE CORDIALLY INVITED ✦</p>
+
+  <h1 class="gold">A Royal Celebration</h1>
+
+  <p>Of love, tradition & togetherness</p>
+
+  <div class="envelope" id="envelope" onclick="openInvite()">
+
+    <div class="flap"></div>
+
+    <div class="seal">S ♥ K</div>
+
+  </div>
+
+  <p id="hint">Tap the royal seal to open your invitation</p>
+
+  <div class="invitation" id="invite">
+
+    <p class="small">WITH THE BLESSINGS OF OUR FAMILIES</p>
+
+    <h2>Sanjay</h2>
+
+    <p class="gold">&</p>
+
+    <h2>Kunica</h2>
+
+    <div class="line"></div>
+
+    <p>REQUEST THE PLEASURE OF YOUR COMPANY</p>
+
+    <p class="gold">18 JANUARY 2027</p>
+
+    <div class="line"></div>
+
+    <p class="gold">BARAAT</p>
+
+    <h3>4:30 PM</h3>
+
+    <p class="gold">WEDDING CEREMONY</p>
+
+    <h3>6:30 PM</h3>
+
+    <div class="line"></div>
+
+    <h3>Baroda Banquet</h3>
+
+    <p>With love and warm regards</p>
+
+    <p class="gold">The Radhawani & Vidhani Families</p>
+
+  </div>
+
+</div>
+
+<script>
+
+function openInvite() {
+
+  document.getElementById('envelope').classList.add('open');
+
+  document.getElementById('hint').style.display = 'none';
+
+  setTimeout(() => {
+
+    document.getElementById('invite').classList.add('show');
+
+    document.getElementById('invite').scrollIntoView({
+
+      behavior: 'smooth', block: 'center'
+
+    });
+
+  }, 900);
+
+}
+
+</script>
+
+</body>
+
+</html>
