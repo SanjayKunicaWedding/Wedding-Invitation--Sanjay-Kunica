@@ -1,266 +1,157 @@
-
-
-
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="theme-color" content="#250b13">
 <title>Sanjay & Kunica | Wedding Invitation</title>
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-
-* { box-sizing: border-box; }
-
-body {
-
-  margin: 0;
-
-  min-height: 100vh;
-
-  background: radial-gradient(circle, #702b32, #21090f);
-
-  color: #f5d99c;
-
-  font-family: Georgia, serif;
-
-  display: flex;
-
-  justify-content: center;
-
-  align-items: center;
-
-  text-align: center;
-
-  overflow-x: hidden;
-
-}
-
-.container { width: 100%; padding: 25px; }
-
-h1 { font-size: 38px; font-weight: normal; }
-
-.gold { color: #e9c477; }
-
-.envelope {
-
-  width: 270px;
-
-  height: 175px;
-
-  margin: 65px auto 35px;
-
-  background: #8c2531;
-
-  border: 2px solid #d8ae64;
-
-  position: relative;
-
-  cursor: pointer;
-
-  box-shadow: 0 10px 40px #0008;
-
-}
-
-.flap {
-
-  position: absolute;
-
-  inset: 0;
-
-  background: #b34448;
-
-  clip-path: polygon(0 0, 100% 0, 50% 65%);
-
-  transform-origin: top;
-
-  transition: transform 1s;
-
-  z-index: 2;
-
-}
-
-.seal {
-
-  position: absolute;
-
-  top: 65px;
-
-  left: 50%;
-
-  transform: translateX(-50%);
-
-  width: 48px;
-
-  height: 48px;
-
-  border-radius: 50%;
-
-  background: #d7ad60;
-
-  color: #651b25;
-
-  display: grid;
-
-  place-items: center;
-
-  font-size: 22px;
-
-  z-index: 3;
-
-}
-
-.envelope.open .flap {
-
-  transform: rotateX(180deg);
-
-}
-
-.invitation {
-
-  display: none;
-
-  border: 2px solid #d9b56e;
-
-  padding: 35px 20px;
-
-  max-width: 440px;
-
-  margin: 25px auto;
-
-  background: linear-gradient(145deg,#48131e,#270b13);
-
-  box-shadow: 0 0 35px #0008;
-
-  animation: reveal 2s ease;
-
-}
-
-.invitation.show { display: block; }
-
-@keyframes reveal {
-
-  from { opacity: 0; transform: translateY(35px); }
-
-  to { opacity: 1; transform: translateY(0); }
-
-}
-
-.invitation h2 { font-size: 35px; font-weight: normal; }
-
-.line { border-top: 1px solid #d9b56e; margin: 22px 0; }
-
-button {
-
-  background: #d9b56e;
-
-  color: #46121c;
-
-  border: 0;
-
-  padding: 14px 24px;
-
-  font-family: Georgia,serif;
-
-  font-size: 15px;
-
-  cursor: pointer;
-
-}
-
-.small { letter-spacing: 3px; font-size: 11px; }
-
+:root{--wine:#250b13;--wine2:#481523;--gold:#e8c98b;--cream:#fff5e6;--muted:#d8bfa1}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--wine);color:var(--cream);font-family:Manrope,Arial,sans-serif}
+body{overflow-x:hidden}
+button{font:inherit}
+#app{min-height:100svh;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#68263b 0%,#35101d 48%,#16070d 100%)}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E")}
+.frame{position:absolute;inset:16px;border:1px solid rgba(232,201,139,.55);outline:1px solid rgba(232,201,139,.18);outline-offset:5px;pointer-events:none}
+.frame:before,.frame:after{content:"✦";position:absolute;color:var(--gold);font-size:17px;top:-10px}
+.frame:before{left:18px}.frame:after{right:18px}
+.corner{position:absolute;width:38px;height:38px;border-color:var(--gold);opacity:.75}
+.c1{top:24px;left:24px;border-top:1px solid;border-left:1px solid}.c2{top:24px;right:24px;border-top:1px solid;border-right:1px solid}.c3{bottom:24px;left:24px;border-bottom:1px solid;border-left:1px solid}.c4{bottom:24px;right:24px;border-bottom:1px solid;border-right:1px solid}
+#envelopeScreen{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:40px 28px;position:relative;z-index:2}
+.intro{text-align:center;width:min(100%,440px);animation:fadeUp 1.2s ease both}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-size:10px}
+.intro h1{font:400 clamp(48px,13vw,76px)/.95 "Great Vibes",cursive;color:var(--gold);margin:22px 0 10px}
+.intro p{font:400 14px/1.8 "Cormorant Garamond",serif;letter-spacing:.08em;color:#f5e5d1}
+.envelope-wrap{margin:42px auto 30px;width:min(78vw,300px);height:190px;position:relative;perspective:900px;cursor:pointer;filter:drop-shadow(0 18px 25px #09030788)}
+.envelope{position:absolute;inset:0;background:linear-gradient(145deg,#e9d1a4,#b98c50);border-radius:4px;overflow:hidden}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(32deg,transparent 49.5%,#f8e7c8 50%,transparent 50.8%),linear-gradient(-32deg,transparent 49.5%,#d5b47e 50%,transparent 50.8%)}
+.flap{position:absolute;left:0;right:0;top:0;height:58%;background:linear-gradient(145deg,#f4dfb7,#c39a5d);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 1s ease;z-index:3;backface-visibility:hidden}
+.seal{position:absolute;z-index:4;left:50%;top:52%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f7dfab,#9f682e 75%);border:1px solid #f9e6bd;display:grid;place-items:center;color:#6d2c2d;font:22px Georgia;box-shadow:0 3px 10px #48201866;transition:opacity .4s}
+.envelope.open .flap{transform:rotateX(180deg)}
+.envelope.open .seal{opacity:0}
+.tap{color:var(--gold);font-size:11px;letter-spacing:.22em;text-transform:uppercase;animation:pulse 2s infinite}
+#show{display:none;min-height:100svh;position:relative;z-index:2;align-items:center;justify-content:center;padding:70px 28px 90px;text-align:center}
+#show.active{display:flex}
+.scene{display:none;width:min(100%,560px);animation:sceneIn 1.1s cubic-bezier(.2,.7,.2,1) both}
+.scene.active{display:block}
+.kicker{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:25px}
+.script{font:400 clamp(42px,12vw,68px)/1.05 "Great Vibes",cursive;color:var(--gold);margin:0 0 18px}
+.names{font:500 clamp(46px,12vw,72px)/.95 "Cormorant Garamond",serif;letter-spacing:.04em;color:#fff2dc;margin:12px 0}
+.amp{font:400 30px "Great Vibes",cursive;color:var(--gold);margin:6px}
+.rule{width:70px;height:1px;background:var(--gold);margin:24px auto;opacity:.8}
+.copy{font:400 21px/1.55 "Cormorant Garamond",serif;color:#f4e3cf;letter-spacing:.02em}
+.date{font:500 clamp(34px,9vw,54px) "Cormorant Garamond",serif;color:var(--gold);letter-spacing:.08em;margin:18px 0}
+.day{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#f3dfc3}
+.event{margin:23px auto;max-width:340px;padding:17px 12px;border-top:1px solid #d9b97888;border-bottom:1px solid #d9b97888}
+.event strong{display:block;font:500 25px "Cormorant Garamond",serif;color:var(--gold);margin-bottom:5px}
+.event span{font-size:11px;letter-spacing:.2em;color:#f8e8d4}
+.family{font:400 19px/1.65 "Cormorant Garamond",serif;color:#f6e5d1}
+.family b{font-weight:600;color:var(--gold)}
+.small{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.progress{position:absolute;bottom:42px;left:50%;transform:translateX(-50%);display:flex;gap:7px;z-index:5}
+.dot{width:5px;height:5px;border-radius:50%;background:#9d7860;transition:all .3s}
+.dot.on{width:22px;border-radius:5px;background:var(--gold)}
+.controls{position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:center;gap:10px;z-index:6}
+.control{background:transparent;border:1px solid #d9b97888;color:var(--gold);padding:8px 13px;border-radius:30px;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+#music{position:absolute;top:28px;right:28px;z-index:10;background:#2b101a;border:1px solid #c9a56c;color:var(--gold);border-radius:30px;padding:8px 12px;font-size:10px}
+.spark{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffe6ac;box-shadow:0 0 10px #ffe6ac;animation:twinkle 3s infinite;pointer-events:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes sceneIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{opacity:.45}}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.5)}}
+@media(min-width:700px){.frame{inset:28px}.envelope-wrap{width:330px;height:210px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
-
 </head>
-
 <body>
+<div id="app">
+  <div class="grain"></div><div class="frame"></div>
+  <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
+  <button id="music" type="button">♫ Music: Off</button>
 
-<div class="container">
+  <section id="envelopeScreen">
+    <div class="intro">
+      <div class="eyebrow">A celebration of love</div>
+      <h1>You are invited</h1>
+      <p>With the blessings of our families</p>
+      <div class="envelope-wrap" id="openInvite" role="button" tabindex="0" aria-label="Open wedding invitation">
+        <div class="envelope" id="envelope"><div class="flap"></div><div class="seal">S&nbsp;♥&nbsp;K</div></div>
+      </div>
+      <div class="tap">Tap to open the invitation</div>
+    </div>
+  </section>
 
-  <p class="small">✦ YOU ARE CORDIALLY INVITED ✦</p>
-
-  <h1 class="gold">A Royal Celebration</h1>
-
-  <p>Of love, tradition & togetherness</p>
-
-  <div class="envelope" id="envelope" onclick="openInvite()">
-
-    <div class="flap"></div>
-
-    <div class="seal">S ♥ K</div>
-
-  </div>
-
-  <p id="hint">Tap the royal seal to open your invitation</p>
-
-  <div class="invitation" id="invite">
-
-    <p class="small">WITH THE BLESSINGS OF OUR FAMILIES</p>
-
-    <h2>Sanjay</h2>
-
-    <p class="gold">&</p>
-
-    <h2>Kunica</h2>
-
-    <div class="line"></div>
-
-    <p>REQUEST THE PLEASURE OF YOUR COMPANY</p>
-
-    <p class="gold">18 JANUARY 2027</p>
-
-    <div class="line"></div>
-
-    <p class="gold">BARAAT</p>
-
-    <h3>4:30 PM</h3>
-
-    <p class="gold">WEDDING CEREMONY</p>
-
-    <h3>6:30 PM</h3>
-
-    <div class="line"></div>
-
-    <h3>Baroda Banquet</h3>
-
-    <p>With love and warm regards</p>
-
-    <p class="gold">The Radhawani & Vidhani Families</p>
-
-  </div>
-
+  <main id="show">
+    <article class="scene active">
+      <div class="kicker">Together with our families</div>
+      <p class="script">With joyful hearts,</p>
+      <div class="names">Sanjay</div><div class="amp">&</div><div class="names">Kunica</div>
+      <div class="rule"></div><p class="copy">request the pleasure of your company<br>as we begin our forever.</p>
+    </article>
+    <article class="scene">
+      <div class="kicker">Save the date</div>
+      <p class="script">The wedding celebration</p>
+      <div class="date">18 · 01 · 2027</div>
+      <div class="day">Monday</div><div class="rule"></div>
+      <p class="copy">A beautiful beginning,<br>made brighter with your presence.</p>
+      <p class="small">Baroda Banquet</p>
+    </article>
+    <article class="scene">
+      <div class="kicker">The celebrations</div>
+      <p class="script">An evening of love & joy</p>
+      <div class="event"><strong>Baraat</strong><span>4:30 PM</span></div>
+      <div class="event"><strong>Wedding Ceremony</strong><span>6:30 PM</span></div>
+      <div class="rule"></div><p class="copy">Baroda Banquet</p>
+    </article>
+    <article class="scene">
+      <div class="kicker">With the blessings of</div>
+      <p class="script">Our beloved families</p>
+      <div class="family"><b>Groom's Parents</b><br>Mr. Kishor Radhawani<br>& Mrs. Rekha Radhawani</div>
+      <div class="rule"></div>
+      <div class="family"><b>Bride's Parents</b><br>Mr. Bharat Vidhani<br>& Mrs. Anita Vidhani</div>
+    </article>
+    <article class="scene">
+      <div class="kicker">Remembering with love</div>
+      <p class="script">Forever in our hearts</p>
+      <div class="family">Late Mr. Shyamlal B. Radhawani<br>& Late Mrs. Rajkumari S. Radhawani</div>
+      <div class="rule"></div>
+      <p class="copy">Your blessings and presence<br>will make our day complete.</p>
+    </article>
+    <article class="scene">
+      <div class="kicker">A new chapter begins</div>
+      <p class="script">With love,</p>
+      <div class="names">Sanjay <span class="amp">&</span> Kunica</div>
+      <div class="rule"></div>
+      <div class="date">18 · 01 · 2027</div>
+      <p class="small">Baroda Banquet · 4:30 PM onwards</p>
+      <p class="copy" style="margin-top:24px">We can't wait to celebrate with you.</p>
+    </article>
+    <div class="progress" id="progress"></div>
+    <div class="controls"><button class="control" id="replay">↻ Replay</button><button class="control" id="skip">Skip intro</button></div>
+  </main>
 </div>
-
 <script>
-
-function openInvite() {
-
-  document.getElementById('envelope').classList.add('open');
-
-  document.getElementById('hint').style.display = 'none';
-
-  setTimeout(() => {
-
-    document.getElementById('invite').classList.add('show');
-
-    document.getElementById('invite').scrollIntoView({
-
-      behavior: 'smooth', block: 'center'
-
-    });
-
-  }, 900);
-
-}
-
+const $=s=>document.querySelector(s), scenes=[...document.querySelectorAll('.scene')];
+let current=0, timer=null, audioCtx=null, musicOn=false, musicTimer=null;
+function makeStars(){const app=$('#app');for(let i=0;i<28;i++){let s=document.createElement('i');s.className='spark';s.style.left=(4+Math.random()*92)+'%';s.style.top=(5+Math.random()*90)+'%';s.style.animationDelay=(Math.random()*3)+'s';app.appendChild(s)}}
+makeStars();
+const progress=$('#progress');
+scenes.forEach((_,i)=>{let d=document.createElement('i');d.className='dot';progress.appendChild(d)});
+function showScene(n){current=n;scenes.forEach((s,i)=>s.classList.toggle('active',i===n));[...progress.children].forEach((d,i)=>d.classList.toggle('on',i===n))}
+function startShow(){clearInterval(timer);$('#envelopeScreen').style.display='none';$('#show').classList.add('active');showScene(0);timer=setInterval(()=>{if(current<scenes.length-1)showScene(current+1);else clearInterval(timer)},5500)}
+function open(){ $('#envelope').classList.add('open'); setTimeout(startShow,950); if(musicOn) startMusic();}
+$('#openInvite').addEventListener('click',open);
+$('#openInvite').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+$('#skip').addEventListener('click',()=>{clearInterval(timer);showScene(scenes.length-1)});
+$('#replay').addEventListener('click',()=>{clearInterval(timer);$('#show').classList.remove('active');$('#envelopeScreen').style.display='flex';$('#envelope').classList.remove('open');current=0});
+function note(freq,duration,when,volume=.025){if(!audioCtx)return;let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.0001,when);g.gain.exponentialRampToValueAtTime(volume,when+.08);g.gain.exponentialRampToValueAtTime(.0001,when+duration);o.connect(g);g.connect(audioCtx.destination);o.start(when);o.stop(when+duration+.03)}
+function startMusic(){if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)()}audioCtx.resume();if(musicTimer)return;let chords=[[261.63,329.63,392],[220,261.63,329.63],[174.61,220,261.63],[196,246.94,293.66]];let beat=0;musicTimer=setInterval(()=>{let now=audioCtx.currentTime,ch=chords[Math.floor(beat/4)%chords.length];note(ch[0],2.7,now,.018);note(ch[1],2.5,now+.15,.012);note(ch[2],2.4,now+.3,.01);note(ch[2]*2,1.6,now+.65,.006);beat++},1800)}
+function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}if(audioCtx)audioCtx.suspend()}
+$('#music').addEventListener('click',()=>{musicOn=!musicOn;$('#music').textContent='♫ Music: '+(musicOn?'On':'Off');if(musicOn)startMusic();else stopMusic()});
 </script>
-
 </body>
-
 </html>
