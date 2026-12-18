@@ -1,710 +1,225 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#250810">
 <title>Sanjay & Kunica | A Royal Wedding</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
-
 <style>
-:root {
-  --wine:#350b17;
-  --dark:#16050b;
-  --burgundy:#651a2b;
-  --gold:#d9b66e;
-  --lightgold:#f5dfaa;
-  --cream:#fff2dc;
+*{box-sizing:border-box}
+body{
+  margin:0;background:#19090d;color:#f7e9c9;
+  font-family:Georgia,serif;text-align:center;
 }
-
-* { box-sizing:border-box; }
-
-body {
-  margin:0;
-  background:var(--dark);
-  color:var(--cream);
-  font-family:'Playfair Display',serif;
+.page{
+  min-height:100vh;padding:55px 22px;
+  display:none;align-items:center;justify-content:center;
+  flex-direction:column;position:relative;overflow:hidden;
 }
-
-button { cursor:pointer; font-family:'Cinzel',serif; }
-
-#entrance {
-  min-height:100svh;
-  position:relative;
-  display:grid;
-  place-items:center;
-  overflow:hidden;
-  background:
-    linear-gradient(#16050b55,#16050bcc),
-    url('palace.jpg') center/cover no-repeat,
-    radial-gradient(ellipse,#793b39,#210810 75%);
+.page.active{display:flex}
+h1{font-size:clamp(38px,8vw,68px);font-weight:normal;margin:15px 0}
+h2{font-size:clamp(27px,6vw,42px);font-weight:normal}
+p{line-height:1.8;font-size:17px}
+.gold{color:#d8b66b}
+.small{letter-spacing:4px;text-transform:uppercase;font-size:12px}
+button{
+  background:linear-gradient(135deg,#e4c77d,#a77a35);
+  color:#2a1010;border:1px solid #f6dfa0;
+  padding:15px 30px;font-family:Georgia,serif;
+  font-size:16px;letter-spacing:2px;cursor:pointer;
 }
-
-.entrance-overlay {
-  position:absolute;
-  inset:0;
-  background:linear-gradient(90deg,#10030899,transparent,#10030899);
+#entrance{
+  padding:0;min-height:100svh;
+  background:#16090b url('palace-doors.jpg') center/cover no-repeat;
+  display:flex;overflow:hidden;
 }
-
-.entrance-content {
-  position:relative;
-  z-index:2;
-  text-align:center;
-  padding:25px;
-  width:min(94%,650px);
+#entrance:after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(#10050855,#10050899);
 }
-
-.ornament {
-  color:var(--gold);
-  font-size:30px;
-  letter-spacing:12px;
+.door{
+  position:absolute;z-index:2;top:0;bottom:0;width:50%;
+  background-image:url('palace-doors.jpg');
+  background-repeat:no-repeat;background-size:200% 100%;
+  transition:transform 2.2s cubic-bezier(.7,0,.2,1);
+  border:3px solid #b28b4a;
+  box-shadow:inset 0 0 35px #000,0 0 25px #000;
 }
-
-.entrance-title {
-  font-family:'Pinyon Script',cursive;
-  font-size:clamp(58px,12vw,100px);
-  font-weight:400;
-  color:var(--lightgold);
-  text-shadow:0 4px 30px #000;
-  margin:25px 0;
+#leftDoor{left:0;background-position:left center;transform-origin:left}
+#rightDoor{right:0;background-position:right center;transform-origin:right}
+.door:after{
+  content:"";position:absolute;inset:12px;
+  border:1px solid #d9b96e;
 }
-
-.gold-button {
-  border:1px solid var(--lightgold);
-  padding:16px 28px;
-  background:linear-gradient(135deg,#8d4b25,#e0bd75,#96602e);
-  color:#210b0c;
-  letter-spacing:3px;
-  font-size:11px;
-  margin-top:25px;
+#entrance.open #leftDoor{transform:perspective(1200px) rotateY(-105deg)}
+#entrance.open #rightDoor{transform:perspective(1200px) rotateY(105deg)}
+.entrance-content{
+  z-index:3;position:relative;padding:25px;
+  transition:opacity .7s;
 }
-
-#doors {
-  position:absolute;
-  inset:0;
-  z-index:3;
-  display:flex;
-  pointer-events:none;
-  perspective:1500px;
+#entrance.open .entrance-content{opacity:0}
+#shivImage{
+  width:min(92vw,560px);max-height:60vh;object-fit:contain;
+  border:1px solid #b58b49;box-shadow:0 0 35px #000;
 }
-
-.door {
-  width:50%;
-  height:100%;
-  background:
-    repeating-linear-gradient(90deg,#270812 0 12px,#58182a 13px 17px,#270812 18px 28px);
-  border:5px double var(--gold);
-  box-shadow:inset 0 0 40px #000;
-  transition:transform 3s cubic-bezier(.7,0,.2,1);
+.card{
+  width:min(100%,650px);padding:25px;margin:12px auto;
+  border:1px solid #a98248;background:#32151cdd;
 }
-
-.door.left { transform-origin:left center; }
-.door.right { transform-origin:right center; }
-
-#entrance.open .door.left { transform:rotateY(-115deg); }
-#entrance.open .door.right { transform:rotateY(115deg); }
-
-#main { display:none; }
-
-#main.visible {
-  display:block;
-  animation:reveal 1.5s ease;
+.event{margin:17px 0}
+.event strong{display:block;font-size:21px;color:#e5c77f}
+.event span{font-size:15px;line-height:1.8}
+#musicButton{
+  position:fixed;z-index:10;right:15px;top:15px;
+  padding:10px 14px;font-size:13px;
 }
-
-@keyframes reveal {
-  from { opacity:0; }
-  to { opacity:1; }
-}
-
-.page {
-  display:none;
-  min-height:100svh;
-  padding:65px 20px;
-  text-align:center;
-  background:
-    radial-gradient(ellipse at top,#70263b,#350d1b 55%,#16050b);
-}
-
-.page.active {
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  animation:reveal 1s ease;
-}
-
-.frame {
-  width:min(100%,720px);
-  margin:auto;
-  padding:40px 22px;
-  border:1px solid #d9b66e99;
-  outline:1px solid #d9b66e33;
-  outline-offset:7px;
-  background:#ffffff08;
-  box-shadow:inset 0 0 50px #d9b66e12;
-}
-
-.eyebrow {
-  font-family:'Cinzel',serif;
-  color:var(--gold);
-  font-size:11px;
-  letter-spacing:4px;
-}
-
-.script {
-  font-family:'Pinyon Script',cursive;
-  color:var(--lightgold);
-  font-size:clamp(48px,10vw,80px);
-  margin:18px 0;
-}
-
-.page-title {
-  font-family:'Cinzel',serif;
-  font-size:clamp(24px,6vw,40px);
-  color:var(--lightgold);
-  font-weight:400;
-}
-
-.page-text {
-  max-width:550px;
-  margin:20px auto;
-  line-height:2;
-  font-size:16px;
-}
-
-.divider {
-  width:100px;
-  height:1px;
-  background:var(--gold);
-  margin:25px auto;
-}
-
-.nav {
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-top:30px;
-}
-
-.nav button {
-  background:transparent;
-  color:var(--lightgold);
-  border:1px solid #d9b66e88;
-  padding:10px;
-  font-size:10px;
-}
-
-.music {
-  display:none;
-  position:fixed;
-  z-index:20;
-  right:18px;
-  bottom:18px;
-  width:48px;
-  height:48px;
-  border-radius:50%;
-  background:var(--wine);
-  color:var(--gold);
-  border:1px solid var(--gold);
-  font-size:20px;
-}
-
-@media(max-width:480px) {
-  .frame { padding:30px 16px; }
-  .page-text { font-size:15px; }
-}
+.gold-line{width:100px;border-top:1px solid #c7a45f;margin:20px auto}
 </style>
 </head>
+
 <body>
 
-<div id="entrance">
-
-  <div class="entrance-overlay"></div>
-
-  <div class="entrance-content">
-    <div class="ornament">✥ ❧ ✥</div>
-
-    <div class="eyebrow">A ROYAL CELEBRATION OF LOVE</div>
-
-    <h1 class="entrance-title">
-      Sanjay & Kunica
-    </h1>
-
-    <div class="divider"></div>
-
-    <div class="eyebrow">18 JANUARY 2027</div>
-
-    <button class="gold-button" onclick="enterPalace()">
-      ENTER THE PALACE ✦
-    </button>
-  </div>
-
-  <div id="doors">
-    <div class="door left"></div>
-    <div class="door right"></div>
-  </div>
-
-</div>
-
-
-<main id="main">
-
-  <!-- PAGE 1: DIVINE BLESSINGS -->
-
-  <section class="page active" id="divine">
-    <div class="frame">
-
-      <div class="eyebrow">WITH DIVINE BLESSINGS</div>
-
-      <div class="divider"></div>
-
-      <div id="divineArtwork">
-        <div class="script">Shiv & Parvati</div>
-
-        <p class="page-text">
-          May the eternal bond of Lord Shiva and Goddess Parvati
-          bless this sacred union with endless love, devotion
-          and togetherness.
-        </p>
-
-        <div class="eyebrow">
-          A UNION BLESSED BY THE DIVINE
-        </div>
-      </div>
-
-      <div class="divider"></div>
-
-      <button class="gold-button" onclick="showPage('welcome')">
-        CONTINUE ✦
-      </button>
-
-    </div>
-  </section>
-
-
-  <!-- PAGE 2: WELCOME -->
-
-  <section class="page" id="welcome">
-    <div class="frame">
-
-      <div class="eyebrow">A NEW CHAPTER BEGINS</div>
-
-      <div class="script">With immense joy</div>
-
-      <div class="divider"></div>
-
-      <p class="page-text">
-        Together with our families, we warmly invite you
-        to celebrate the beginning of our beautiful journey.
-
-        Your presence, blessings and love will make
-        our special moments unforgettable.
-      </p>
-
-      <div class="script">Sanjay</div>
-      <div class="eyebrow">&</div>
-      <div class="script">Kunica</div>
-
-      <div class="divider"></div>
-
-      <div class="eyebrow">TWO HEARTS · ONE FOREVER</div>
-
-      <button class="gold-button" onclick="showPage('family')">
-        MEET OUR FAMILIES ✦
-      </button>
-
-    </div>
-  </section>
-
-
-  <!-- PAGE 3: FAMILY -->
-
-  <section class="page" id="family">
-    <div class="frame">
-
-      <div class="eyebrow">WITH THE BLESSINGS OF</div>
-
-      <div class="script">Our Families</div>
-
-      <div class="divider"></div>
-
-      <p class="page-text">
-        Mr. Kishor Radhawani
-        <br>
-        & Mrs. Rekha Radhawani
-      </p>
-
-      <div class="divider"></div>
-
-      <p class="page-text">
-        Mr. Bharat Vidhani
-        <br>
-        & Mrs. Anita Vidhani
-      </p>
-
-      <button class="gold-button" onclick="showPage('guru-kirtan')">
-        ENTER OUR CELEBRATIONS ✦
-      </button>
-
-    </div>
-  </section>
-
-
-  <!-- PAGE 4: GURU KIRTAN -->
-
-  <section class="page" id="guru-kirtan">
-    <div class="frame">
-
-      <div class="eyebrow">THE FIRST GATHERING</div>
-
-      <div class="script">Guru Kirtan</div>
-
-      <div class="divider"></div>
-
-      <h2 class="page-title">A Morning of Blessings</h2>
-
-      <p class="page-text">
-        Let us begin our celebrations with prayers,
-        devotion and the blessings of the Almighty.
-      </p>
-
-      <div class="eyebrow">17 JANUARY 2027 · SUNDAY</div>
-
-      <div class="script">10:00 AM</div>
-
-      <button class="gold-button" onclick="showPage('guru-bhoj')">
-        NEXT CHAMBER ✦
-      </button>
-
-    </div>
-  </section>
-
-
-  <!-- PAGE 5: GURU BHOJ -->
-
-  <section class="page" id="guru-bhoj">
-    <div class="frame">
-
-      <div class="eyebrow">A SACRED FAMILY GATHERING</div>
-
-      <div class="script">Guru Bhoj</div>
-
-      <div class="divider"></div>
-
-      <h2 class="page-title">Together in Gratitude</h2>
-
-      <p class="page-text">
-        An auspicious gathering filled with blessings,
-        warmth and togetherness.
-      </p>
-
-      <div class="eyebrow">17 JANUARY 2027 · SUNDAY</div>
-
-      <div class="script">12:00 PM</div>
-
-      <button class="gold-button" onclick="showPage('sangeet')">
-        NEXT CHAMBER ✦
-      </button>
-
-    </div>
-  </section>
-
-
-  <!-- PAGE 6: SANGEET -->
-
-  <section class="page" id="sangeet">
-    <div class="frame">
-
-      <div class="eyebrow">AN EVENING OF MUSIC & JOY</div>
-
-      <div class="script">Sangeet</div>
-
-      <div class="divider"></div>
-
-      <h2 class="page-title">Bairana Sahib</h2>
-
-      <p class="page-text">
-        An evening of music, laughter and beautiful memories,
-        as our families come together to celebrate love.
-      </p>
-
-      <div class="eyebrow">17 JANUARY 2027 · SUNDAY</div>
-
-      <div class="script">7:00 PM</div>
-
-      <div class="eyebrow">BARODA BANQUET</div>
-
-      <button class="gold-button" onclick="showPage('baraat')">
-        NEXT CHAMBER ✦
-      </button>
-
-    </div>
-  </section>
-
-
-  <!-- PAGE 7: BARAAT -->
-
-  <section class="page" id="baraat">
-    <div class="frame">
-
-      <div class="eyebrow">THE GRAND ARRIVAL</div>
-
-      <div class="script">Baraat</div>
-
-      <div class="divider"></div>
-
-      <h2 class="page-title">The Celebration Begins</h2>
-
-      <p class="page-text">
-        With music, dancing and hearts full of excitement,
-        join us for the grand wedding procession.
-      </p>
-
-      <div class="eyebrow">18 JANUARY 2027 · MONDAY</div>
-
-      <div class="script">3:30 PM</div>
-
-      <div class="eyebrow">BARODA BANQUET</div>
-
-      <button class="gold-button" onclick="showPage('engagement')">
-        NEXT CHAMBER ✦
-      </button>
-
-    </div>
-  </section>
-
-
-  <!-- PAGE 8: ENGAGEMENT -->
-
-  <section class="page" id="engagement">
-    <div class="frame">
-
-      <div class="eyebrow">A PROMISE OF FOREVER</div>
-
-      <div class="script">Engagement</div>
-
-      <div class="divider"></div>
-
-      <h2 class="page-title">Two Souls, One Promise</h2>
-
-      <p class="page-text">
-        A beautiful promise, a lifetime of dreams
-        and the beginning of forever.
-      </p>
-
-      <div class="eyebrow">18 JANUARY 2027 · MONDAY</div>
-
-      <div class="script">7:00 PM</div>
-
-      <div class="eyebrow">BARODA BANQUET</div>
-
-      <button class="gold-button" onclick="showPage('wedding')">
-        NEXT CHAMBER ✦
-      </button>
-
-    </div>
-  </section>
-
-
-  <!-- PAGE 9: WEDDING -->
-
-  <section class="page" id="wedding">
-    <div class="frame">
-
-      <div class="eyebrow">THE MOST BEAUTIFUL BEGINNING</div>
-
-      <div class="script">Wedding Ceremony</div>
-
-      <div class="divider"></div>
-
-      <h2 class="page-title">Together, Forever</h2>
-
-      <p class="page-text">
-        Two families, two hearts and one beautiful journey.
-        Join us as we celebrate the sacred bond of marriage.
-      </p>
-
-      <div class="eyebrow">18 JANUARY 2027 · MONDAY</div>
-
-      <div class="script">10:30 PM</div>
-
-      <div class="eyebrow">BARODA BANQUET</div>
-
-      <div class="divider"></div>
-
-      <div class="script">Sanjay & Kunica</div>
-
-      <p class="page-text">
-        Your presence is our greatest blessing.
-      </p>
-
-      <button class="gold-button" onclick="showPage('welcome')">
-        RETURN TO WELCOME ✦
-      </button>
-
-    </div>
-  </section>
-
-
-  <div class="navigation">
-    <button class="nav-button" onclick="previousPage()">← BACK</button>
-    <button class="nav-button" onclick="showPage('welcome')">HOME</button>
-    <button class="nav-button" onclick="nextPage()">NEXT →</button>
-  </div>
-
-</main>
-
-<button class="music" id="musicButton" onclick="toggleMusic()">
-  ♫
+<button id="musicButton" onclick="toggleMusic()" style="display:none">
+♫ Music: OFF
 </button>
+<audio id="music" src="wedding-instrumental.mp3" loop></audio>
+
+<!-- PAGE 1: PALACE ENTRANCE -->
+<section class="page active" id="entrance">
+  <div class="door" id="leftDoor"></div>
+  <div class="door" id="rightDoor"></div>
+  <div class="entrance-content">
+    <div class="small gold">You are cordially invited</div>
+    <h1>Sanjay <span class="gold">&</span> Kunica</h1>
+    <div class="gold-line"></div>
+    <p>A Royal Celebration of Love</p>
+    <button onclick="enterPalace()">ENTER THE PALACE</button>
+    <p class="small gold">18 January 2027</p>
+  </div>
+</section>
+
+<!-- PAGE 2: SHIV PARVATI -->
+<section class="page" id="blessings">
+  <div class="small gold">With divine blessings</div>
+  <h2>शिव शक्ति</h2>
+  <img id="shivImage" src="shiv-parvati.gif"
+       alt="Shiv and Parvati Panigrahan ceremony">
+  <p>May their eternal bond bless our journey<br>
+  with love, harmony and togetherness.</p>
+  <button onclick="showPage('welcome')">CONTINUE</button>
+</section>
+
+<!-- PAGE 3: WELCOME -->
+<section class="page" id="welcome">
+  <div class="small gold">Together with our families</div>
+  <h1>Sanjay <span class="gold">&</span> Kunica</h1>
+  <div class="gold-line"></div>
+  <p>Two hearts, two families,<br>
+  one beautiful beginning.</p>
+  <p>With the blessings of our loved ones,<br>
+  we invite you to celebrate our wedding.</p>
+  <button onclick="showPage('events')">EXPLORE THE CELEBRATIONS</button>
+</section>
+
+<!-- PAGE 4: EVENTS -->
+<section class="page" id="events">
+  <div class="small gold">The wedding celebrations</div>
+  <h1>Our Celebrations</h1>
+
+  <div class="card">
+    <h2 class="gold">17 January 2027</h2>
+    <div class="event">
+      <strong>Guru Kirtan</strong>
+      <span>10:00 AM</span>
+    </div>
+    <div class="gold-line"></div>
+    <div class="event">
+      <strong>Guru Bhoj</strong>
+      <span>12:00 PM</span>
+    </div>
+    <div class="gold-line"></div>
+    <div class="event">
+      <strong>Sangeet / Bairana Sahib</strong>
+      <span>7:00 PM · Baroda Banquet</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="gold">18 January 2027</h2>
+    <div class="event">
+      <strong>Baraat</strong>
+      <span>3:30 PM · Baroda Banquet</span>
+    </div>
+    <div class="gold-line"></div>
+    <div class="event">
+      <strong>Engagement</strong>
+      <span>7:00 PM · Baroda Banquet</span>
+    </div>
+    <div class="gold-line"></div>
+    <div class="event">
+      <strong>Wedding Ceremony</strong>
+      <span>10:30 PM · Baroda Banquet</span>
+    </div>
+  </div>
+  <button onclick="showPage('final')">A FINAL NOTE</button>
+</section>
+
+<!-- PAGE 5: FINAL -->
+<section class="page" id="final">
+  <div class="small gold">Your presence is our present</div>
+  <h1>With Love</h1>
+  <div class="gold-line"></div>
+  <p>We look forward to celebrating<br>
+  this beautiful beginning with you.</p>
+  <h2 class="gold">Sanjay & Kunica</h2>
+  <p class="small">18 · 01 · 2027</p>
+  <button onclick="showPage('welcome')">REVISIT OUR INVITATION</button>
+</section>
+
 <script>
+let musicOn=false;
 
-// ALL INVITATION PAGES
+function enterPalace(){
+  const entrance=document.getElementById('entrance');
+  entrance.classList.add('open');
 
-const pageOrder = [
-  "divine",
-  "welcome",
-  "family",
-  "guru-kirtan",
-  "guru-bhoj",
-  "sangeet",
-  "baraat",
-  "engagement",
-  "wedding"
-];
+  const music=document.getElementById('music');
+  music.play().then(()=>{
+    musicOn=true;
+    updateMusicButton();
+  }).catch(()=>{});
 
-let currentPage = 0;
+  document.getElementById('musicButton').style.display='block';
 
-
-// OPEN THE PALACE
-
-function enterPalace() {
-
-  const entrance = document.getElementById("entrance");
-  const main = document.getElementById("main");
-
-  entrance.classList.add("open");
-
-  setTimeout(() => {
-
-    entrance.style.display = "none";
-    main.classList.add("visible");
-
-    document.getElementById("musicButton").style.display = "block";
-
-    showPage("divine");
-
-    window.scrollTo(0, 0);
-
-  }, 3000);
-
+  setTimeout(()=>{
+    showPage('blessings');
+  },2300);
 }
 
-
-// SHOW A PARTICULAR PAGE
-
-function showPage(pageId) {
-
-  const pages = document.querySelectorAll(".page");
-
-  pages.forEach(page => {
-    page.classList.remove("active");
-  });
-
-  const selected = document.getElementById(pageId);
-
-  if (!selected) return;
-
-  selected.classList.add("active");
-
-  currentPage = pageOrder.indexOf(pageId);
-
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
-
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
 }
 
-
-// NEXT PAGE
-
-function nextPage() {
-
-  if (currentPage < pageOrder.length - 1) {
-
-    currentPage++;
-
-    showPage(pageOrder[currentPage]);
-
+function toggleMusic(){
+  const music=document.getElementById('music');
+  if(music.paused){
+    music.play().then(()=>{
+      musicOn=true;
+      updateMusicButton();
+    }).catch(()=>{});
+  }else{
+    music.pause();
+    musicOn=false;
+    updateMusicButton();
   }
-
 }
 
-
-// PREVIOUS PAGE
-
-function previousPage() {
-
-  if (currentPage > 0) {
-
-    currentPage--;
-
-    showPage(pageOrder[currentPage]);
-
-  }
-
+function updateMusicButton(){
+  document.getElementById('musicButton').textContent=
+    musicOn?'♫ Music: ON':'♫ Music: OFF';
 }
-
-
-// WEDDING MUSIC
-
-const weddingMusic = new Audio();
-
-weddingMusic.loop = true;
-weddingMusic.preload = "none";
-
-let musicPlaying = false;
-
-function toggleMusic() {
-
-  if (!weddingMusic.src) {
-
-    alert("Our romantic wedding music will be added soon!");
-
-    return;
-
-  }
-
-  if (musicPlaying) {
-
-    weddingMusic.pause();
-
-    musicPlaying = false;
-
-    document.getElementById("musicButton").textContent = "♫";
-
-  } else {
-
-    weddingMusic.play().then(() => {
-
-      musicPlaying = true;
-
-      document.getElementById("musicButton").textContent = "♪";
-
-    }).catch(() => {
-
-      alert("Please tap the music button again.");
-
-    });
-
-  }
-
-}
-
 </script>
 
 </body>
