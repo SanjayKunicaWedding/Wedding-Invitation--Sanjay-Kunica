@@ -3,403 +3,202 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#100b12">
-<title>Sanjay & Kunica | A Royal Wedding Invitation</title>
+<meta name="theme-color" content="#250810">
+<title>Sanjay & Kunica | A Royal Wedding</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --gold:#e7c77e;
-  --gold2:#a97836;
-  --cream:#fff1d2;
-  --wine:#250d1b;
-  --green:#09271e;
+  --wine:#350b17;
+  --dark:#16050b;
+  --burgundy:#651a2b;
+  --gold:#d9b66e;
+  --lightgold:#f5dfaa;
+  --cream:#fff2dc;
 }
 
 * { box-sizing:border-box; }
 
-html { scroll-behavior:smooth; }
-
 body {
   margin:0;
-  background:#100b12;
+  background:var(--dark);
   color:var(--cream);
   font-family:'Playfair Display',serif;
 }
 
-button { font-family:'Cinzel',serif; cursor:pointer; }
+button { cursor:pointer; font-family:'Cinzel',serif; }
 
-#intro {
-  position:relative;
+#entrance {
   min-height:100svh;
+  position:relative;
   display:grid;
   place-items:center;
   overflow:hidden;
-  background:radial-gradient(
-    ellipse at 50% 72%,
-    #71502e 0,
-    #281b1a 38%,
-    #090c0b 78%
-  );
-  isolation:isolate;
-}
-
-#intro:before {
-  content:"";
-  position:absolute;
-  inset:0;
   background:
-    linear-gradient(90deg,#05090799,transparent 24%,transparent 76%,#05090799),
-    linear-gradient(0deg,#080706aa,transparent 35%,#08070666);
-  z-index:-1;
+    linear-gradient(#16050b55,#16050bcc),
+    url('palace.jpg') center/cover no-repeat,
+    radial-gradient(ellipse,#793b39,#210810 75%);
 }
 
-.stars {
+.entrance-overlay {
   position:absolute;
   inset:0;
-  background-image:
-    radial-gradient(#f5d995 1px,transparent 1.5px),
-    radial-gradient(#fff1ce 1px,transparent 1.5px);
-  background-size:83px 83px,137px 137px;
-  background-position:0 0,35px 45px;
-  opacity:.28;
-  animation:twinkle 5s ease-in-out infinite alternate;
+  background:linear-gradient(90deg,#10030899,transparent,#10030899);
 }
 
-@keyframes twinkle {
-  to { opacity:.55; }
-}
-
-.palace {
+.entrance-content {
   position:relative;
-  width:min(94vw,760px);
-  height:min(82svh,790px);
-  min-height:550px;
-  display:flex;
-  align-items:stretch;
-  justify-content:center;
-  filter:drop-shadow(0 25px 45px #000b);
-}
-
-.archway {
-  position:absolute;
-  inset:0 3%;
-  border:5px double var(--gold);
-  border-bottom:0;
-  border-radius:49% 49% 0 0/22% 22% 0 0;
-  background:linear-gradient(90deg,#173528,#0c2119 50%,#173528);
-  box-shadow:
-    inset 0 0 0 10px #080e0b,
-    inset 0 0 0 14px #b58a48,
-    0 0 45px #d2a44a33;
-}
-
-.archway:before {
-  content:"✥　❧　✥";
-  position:absolute;
-  top:6%;
-  left:0;
-  right:0;
+  z-index:2;
   text-align:center;
+  padding:25px;
+  width:min(94%,650px);
+}
+
+.ornament {
   color:var(--gold);
-  font-size:clamp(20px,5vw,34px);
-  letter-spacing:8px;
+  font-size:30px;
+  letter-spacing:12px;
 }
 
-.archway:after {
-  content:"";
-  position:absolute;
-  inset:13% 7% 0;
-  border:1px solid #d6b66e99;
-  border-bottom:0;
-  border-radius:49% 49% 0 0/22% 22% 0 0;
+.entrance-title {
+  font-family:'Pinyon Script',cursive;
+  font-size:clamp(58px,12vw,100px);
+  font-weight:400;
+  color:var(--lightgold);
+  text-shadow:0 4px 30px #000;
+  margin:25px 0;
 }
 
-.doorway {
+.gold-button {
+  border:1px solid var(--lightgold);
+  padding:16px 28px;
+  background:linear-gradient(135deg,#8d4b25,#e0bd75,#96602e);
+  color:#210b0c;
+  letter-spacing:3px;
+  font-size:11px;
+  margin-top:25px;
+}
+
+#doors {
   position:absolute;
-  inset:19% 10% 0;
+  inset:0;
+  z-index:3;
   display:flex;
-  perspective:1800px;
-  overflow:visible;
+  pointer-events:none;
+  perspective:1500px;
 }
 
 .door {
-  position:relative;
   width:50%;
   height:100%;
-  background:repeating-linear-gradient(
-    90deg,
-    #071d16 0 13px,
-    #17402d 14px 18px,
-    #0a241a 19px 29px
-  );
-  border:4px solid #bd914c;
-  box-shadow:
-    inset 0 0 0 5px #07150f,
-    inset 0 0 0 8px #d0aa62,
-    0 0 18px #000;
-  transition:transform 3s cubic-bezier(.72,0,.18,1);
-}
-
-.door:before {
-  content:"";
-  position:absolute;
-  inset:8% 10%;
-  border:3px double #d6b76e;
-  border-radius:48% 48% 3px 3px/25% 25% 3px 3px;
-  background:repeating-radial-gradient(
-    ellipse at 50% 40%,
-    transparent 0 25px,
-    #d5b36b22 26px 28px,
-    transparent 29px 48px
-  );
-}
-
-.door:after {
-  content:"✥";
-  position:absolute;
-  top:43%;
-  left:50%;
-  transform:translate(-50%,-50%);
-  font-size:clamp(48px,9vw,82px);
-  color:#f1d58e;
-}
-
-.left { transform-origin:left center; }
-.right { transform-origin:right center; }
-
-#intro.open .left { transform:rotateY(-112deg); }
-#intro.open .right { transform:rotateY(112deg); }
-
-.knocker {
-  position:absolute;
-  z-index:4;
-  top:47%;
-  left:50%;
-  transform:translate(-50%,-50%);
-  width:clamp(54px,10vw,76px);
-  height:clamp(54px,10vw,76px);
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  color:#5b3517;
-  background:radial-gradient(circle at 35% 30%,#fff0b5,#c39143 65%,#744719);
-  border:4px double #fff0b5;
-  font-size:30px;
-  box-shadow:0 0 30px #eac77b77;
-  transition:opacity .5s;
-}
-
-#intro.open .knocker { opacity:0; }
- .door-copy {
-  position:absolute;
-  z-index:5;
-  top:35%;
-  left:0;
-  right:0;
-  text-align:center;
-  pointer-events:none;
-  text-shadow:0 3px 15px #000;
-}
-
-.door-copy .small {
-  font-family:'Cinzel',serif;
-  color:var(--gold);
-  letter-spacing:5px;
-  font-size:12px;
-}
-
-.door-copy h1 {
-  font-family:'Pinyon Script',cursive;
-  font-size:clamp(42px,9vw,76px);
-  font-weight:400;
-  margin:15px 0;
-}
-
-.enter {
-  position:absolute;
-  z-index:8;
-  bottom:5%;
-  left:50%;
-  transform:translateX(-50%);
-  border:1px solid var(--gold);
-  padding:15px 28px;
-  background:linear-gradient(135deg,#a97836,#e7c77e,#a97836);
-  color:#21120a;
-  letter-spacing:3px;
-  font-size:12px;
-  white-space:nowrap;
-  box-shadow:0 0 25px #e5bc6944;
-}
-
-.enter:hover { filter:brightness(1.15); }
-
-#main {
-  display:none;
   background:
-    radial-gradient(ellipse at top,#4b2528,#160c14 55%);
+    repeating-linear-gradient(90deg,#270812 0 12px,#58182a 13px 17px,#270812 18px 28px);
+  border:5px double var(--gold);
+  box-shadow:inset 0 0 40px #000;
+  transition:transform 3s cubic-bezier(.7,0,.2,1);
 }
+
+.door.left { transform-origin:left center; }
+.door.right { transform-origin:right center; }
+
+#entrance.open .door.left { transform:rotateY(-115deg); }
+#entrance.open .door.right { transform:rotateY(115deg); }
+
+#main { display:none; }
 
 #main.visible {
   display:block;
-  animation:appear 2s ease;
+  animation:reveal 1.5s ease;
 }
 
-@keyframes appear {
-  from {opacity:0;}
-  to {opacity:1;}
+@keyframes reveal {
+  from { opacity:0; }
+  to { opacity:1; }
 }
 
-section {
-  padding:75px 22px;
+.page {
+  display:none;
+  min-height:100svh;
+  padding:65px 20px;
   text-align:center;
-  position:relative;
+  background:
+    radial-gradient(ellipse at top,#70263b,#350d1b 55%,#16050b);
 }
 
-.gold-line {
-  width:100px;
-  height:1px;
-  margin:22px auto;
-  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+.page.active {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  animation:reveal 1s ease;
+}
+
+.frame {
+  width:min(100%,720px);
+  margin:auto;
+  padding:40px 22px;
+  border:1px solid #d9b66e99;
+  outline:1px solid #d9b66e33;
+  outline-offset:7px;
+  background:#ffffff08;
+  box-shadow:inset 0 0 50px #d9b66e12;
 }
 
 .eyebrow {
-  color:var(--gold);
   font-family:'Cinzel',serif;
+  color:var(--gold);
   font-size:11px;
   letter-spacing:4px;
-  text-transform:uppercase;
 }
 
 .script {
   font-family:'Pinyon Script',cursive;
-  font-size:clamp(48px,9vw,78px);
-  color:var(--gold);
-  margin:12px 0;
+  color:var(--lightgold);
+  font-size:clamp(48px,10vw,80px);
+  margin:18px 0;
 }
 
-.welcome {
-  max-width:700px;
-  margin:auto;
-  line-height:1.9;
-  font-size:17px;
-  color:#f8e9d1;
-}
-
-.names {
-  font-family:'Pinyon Script',cursive;
-  color:var(--gold);
-  font-size:clamp(60px,12vw,105px);
-  line-height:1.2;
-  margin:20px 0;
-}
-
-.amp {
-  display:block;
-  font-family:'Playfair Display',serif;
-  font-style:italic;
-  font-size:30px;
-  color:#fff0d2;
-}
-
-.date {
+.page-title {
   font-family:'Cinzel',serif;
-  letter-spacing:4px;
-  font-size:14px;
-  color:var(--gold);
-  margin-top:28px;
-}
-
-/* DIVINE SHIV PARVATI SCENE */
-
-.divine {
-  min-height:480px;
-  display:grid;
-  place-items:center;
-  overflow:hidden;
-  background:
-    radial-gradient(ellipse at center,#8c5a39 0,#49252c 42%,#180d17 85%);
-}
-
-.divine-art {
-  width:min(100%,600px);
-  min-height:360px;
-  border:1px solid #d9b66d88;
-  padding:30px 15px;
-  background:linear-gradient(145deg,#ffffff0a,#00000022);
-  box-shadow:inset 0 0 55px #f1c77b22;
-}
-
-.divine-symbol {
-  font-size:clamp(75px,16vw,125px);
-  color:#f2d18a;
-  text-shadow:0 0 40px #f8d68b77;
-}
-
-.divine h2 {
-  font-family:'Pinyon Script',cursive;
-  font-size:55px;
-  color:var(--gold);
+  font-size:clamp(24px,6vw,40px);
+  color:var(--lightgold);
   font-weight:400;
 }
 
-.divine p {
-  font-size:16px;
-  line-height:1.8;
-  color:#ffefd8;
-  max-width:450px;
-  margin:auto;
-}
-
-/* EVENTS */
-
-.events {
-  max-width:650px;
-  margin:30px auto;
-}
-
-.event {
-  padding:22px 15px;
-  margin:14px 0;
-  border:1px solid #d3ad6666;
-  background:linear-gradient(110deg,#ffffff08,#b88a3a14);
-  position:relative;
-}
-
-.event h3 {
-  font-family:'Cinzel',serif;
-  color:var(--gold);
-  font-size:16px;
-  letter-spacing:2px;
-  margin:0 0 9px;
-}
-
-.event p {
-  margin:0;
-  color:#f9e9d2;
-  font-size:15px;
-}
-
-.event time {
-  display:block;
-  margin-top:8px;
-  color:#d9b66d;
-  font-size:13px;
-  letter-spacing:2px;
-}
-
-.footer {
-  padding:60px 20px;
-  background:#090b09;
-  color:var(--gold);
-  text-align:center;
+.page-text {
+  max-width:550px;
+  margin:20px auto;
   line-height:2;
+  font-size:16px;
 }
 
-.music-control {
+.divider {
+  width:100px;
+  height:1px;
+  background:var(--gold);
+  margin:25px auto;
+}
+
+.nav {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:30px;
+}
+
+.nav button {
+  background:transparent;
+  color:var(--lightgold);
+  border:1px solid #d9b66e88;
+  padding:10px;
+  font-size:10px;
+}
+
+.music {
+  display:none;
   position:fixed;
   z-index:20;
   right:18px;
@@ -407,225 +206,505 @@ section {
   width:48px;
   height:48px;
   border-radius:50%;
-  border:1px solid var(--gold);
-  background:#24150f;
+  background:var(--wine);
   color:var(--gold);
+  border:1px solid var(--gold);
   font-size:20px;
 }
 
 @media(max-width:480px) {
-  .palace { min-height:570px; }
-  section { padding:60px 18px; }
-  .welcome {font-size:15px;}
+  .frame { padding:30px 16px; }
+  .page-text { font-size:15px; }
 }
 </style>
 </head>
 <body>
 
-<div id="intro">
-  <div class="stars"></div>
+<div id="entrance">
 
-  <div class="palace">
-    <div class="archway"></div>
+  <div class="entrance-overlay"></div>
 
-    <div class="doorway">
-      <div class="door left"></div>
-      <div class="door right"></div>
-      <div class="knocker">✥</div>
-    </div>
+  <div class="entrance-content">
+    <div class="ornament">✥ ❧ ✥</div>
 
-    <div class="door-copy">
-      <div class="small">A ROYAL CELEBRATION OF LOVE</div>
-      <h1>Sanjay & Kunica</h1>
-      <div class="small">18 JANUARY 2027</div>
-    </div>
+    <div class="eyebrow">A ROYAL CELEBRATION OF LOVE</div>
 
-    <button class="enter" onclick="enterPalace()">
+    <h1 class="entrance-title">
+      Sanjay & Kunica
+    </h1>
+
+    <div class="divider"></div>
+
+    <div class="eyebrow">18 JANUARY 2027</div>
+
+    <button class="gold-button" onclick="enterPalace()">
       ENTER THE PALACE ✦
     </button>
   </div>
+
+  <div id="doors">
+    <div class="door left"></div>
+    <div class="door right"></div>
+  </div>
+
 </div>
+
 
 <main id="main">
 
-  <!-- DIVINE BLESSINGS -->
+  <!-- PAGE 1: DIVINE BLESSINGS -->
 
-  <section class="divine">
-    <div class="divine-art">
+  <section class="page active" id="divine">
+    <div class="frame">
+
       <div class="eyebrow">WITH DIVINE BLESSINGS</div>
 
-      <div class="divine-symbol">ॐ</div>
+      <div class="divider"></div>
 
-      <h2>Shiv & Parvati</h2>
+      <div id="divineArtwork">
+        <div class="script">Shiv & Parvati</div>
 
-      <p>
-        May the eternal bond of Lord Shiva and Goddess Parvati
-        bless this sacred union with love, devotion and togetherness.
+        <p class="page-text">
+          May the eternal bond of Lord Shiva and Goddess Parvati
+          bless this sacred union with endless love, devotion
+          and togetherness.
+        </p>
+
+        <div class="eyebrow">
+          A UNION BLESSED BY THE DIVINE
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <button class="gold-button" onclick="showPage('welcome')">
+        CONTINUE ✦
+      </button>
+
+    </div>
+  </section>
+
+
+  <!-- PAGE 2: WELCOME -->
+
+  <section class="page" id="welcome">
+    <div class="frame">
+
+      <div class="eyebrow">A NEW CHAPTER BEGINS</div>
+
+      <div class="script">With immense joy</div>
+
+      <div class="divider"></div>
+
+      <p class="page-text">
+        Together with our families, we warmly invite you
+        to celebrate the beginning of our beautiful journey.
+
+        Your presence, blessings and love will make
+        our special moments unforgettable.
       </p>
 
-      <div class="gold-line"></div>
+      <div class="script">Sanjay</div>
+      <div class="eyebrow">&</div>
+      <div class="script">Kunica</div>
 
-      <div class="eyebrow">A UNION BLESSED BY THE DIVINE</div>
-    </div>
-  </section>
+      <div class="divider"></div>
 
-  <!-- WELCOME -->
+      <div class="eyebrow">TWO HEARTS · ONE FOREVER</div>
 
-  <section>
-    <div class="eyebrow">A NEW CHAPTER BEGINS</div>
-
-    <div class="script">With immense joy</div>
-
-    <p class="welcome">
-      Together with our families, we warmly invite you to join us
-      as we celebrate the beginning of a beautiful journey.
-      Your presence, blessings and love will make our special
-      moments even more memorable.
-    </p>
-
-    <div class="names">
-      Sanjay
-      <span class="amp">&</span>
-      Kunica
-    </div>
-
-    <div class="gold-line"></div>
-
-    <div class="eyebrow">TWO HEARTS · ONE FOREVER</div>
-
-    <div class="date">18 · 01 · 2027</div>
-  </section>
-
-  <!-- FAMILY -->
-
-  <section>
-    <div class="eyebrow">WITH THE BLESSINGS OF</div>
-
-    <div class="gold-line"></div>
-
-    <p class="welcome">
-      Mr. Kishor Radhawani & Mrs. Rekha Radhawani
-      <br><br>
-      Mr. Bharat Vidhani & Mrs. Anita Vidhani
-    </p>
-  </section>
-
-  <!-- WEDDING EVENTS -->
-
-  <section>
-    <div class="eyebrow">SAVE THE DATES</div>
-
-    <div class="script">Our Celebrations</div>
-
-    <div class="gold-line"></div>
-
-    <div class="events">
-
-      <div class="event">
-        <h3>Guru Kirtan</h3>
-        <p>17 January 2027 · Sunday</p>
-        <time>10:00 AM</time>
-      </div>
-
-      <div class="event">
-        <h3>Guru Bhoj</h3>
-        <p>17 January 2027 · Sunday</p>
-        <time>12:00 PM</time>
-      </div>
-
-      <div class="event">
-        <h3>Sangeet / Bairana Sahib</h3>
-        <p>17 January 2027 · Sunday</p>
-        <time>7:00 PM</time>
-      </div>
-
-      <div class="event">
-        <h3>Baraat</h3>
-        <p>18 January 2027 · Monday</p>
-        <time>3:30 PM</time>
-      </div>
-
-      <div class="event">
-        <h3>Engagement</h3>
-        <p>18 January 2027 · Monday</p>
-        <time>7:00 PM</time>
-      </div>
-
-      <div class="event">
-        <h3>Wedding Ceremony</h3>
-        <p>18 January 2027 · Monday</p>
-        <time>10:30 PM</time>
-      </div>
+      <button class="gold-button" onclick="showPage('family')">
+        MEET OUR FAMILIES ✦
+      </button>
 
     </div>
   </section>
 
-  <!-- VENUE -->
 
-  <section>
-    <div class="eyebrow">THE WEDDING VENUE</div>
+  <!-- PAGE 3: FAMILY -->
 
-    <div class="script">Baroda Banquet</div>
+  <section class="page" id="family">
+    <div class="frame">
 
-    <p class="welcome">
-      We look forward to celebrating these beautiful moments
-      with you and your family.
-    </p>
+      <div class="eyebrow">WITH THE BLESSINGS OF</div>
+
+      <div class="script">Our Families</div>
+
+      <div class="divider"></div>
+
+      <p class="page-text">
+        Mr. Kishor Radhawani
+        <br>
+        & Mrs. Rekha Radhawani
+      </p>
+
+      <div class="divider"></div>
+
+      <p class="page-text">
+        Mr. Bharat Vidhani
+        <br>
+        & Mrs. Anita Vidhani
+      </p>
+
+      <button class="gold-button" onclick="showPage('guru-kirtan')">
+        ENTER OUR CELEBRATIONS ✦
+      </button>
+
+    </div>
   </section>
 
-  <footer class="footer">
-    <div class="script">Sanjay & Kunica</div>
-    WITH LOVE, WE INVITE YOU TO BE PART OF OUR FOREVER.
-    <br>
-    18 · 01 · 2027
-    <br>
-    <span style="font-size:24px">♥</span>
-  </footer>
+
+  <!-- PAGE 4: GURU KIRTAN -->
+
+  <section class="page" id="guru-kirtan">
+    <div class="frame">
+
+      <div class="eyebrow">THE FIRST GATHERING</div>
+
+      <div class="script">Guru Kirtan</div>
+
+      <div class="divider"></div>
+
+      <h2 class="page-title">A Morning of Blessings</h2>
+
+      <p class="page-text">
+        Let us begin our celebrations with prayers,
+        devotion and the blessings of the Almighty.
+      </p>
+
+      <div class="eyebrow">17 JANUARY 2027 · SUNDAY</div>
+
+      <div class="script">10:00 AM</div>
+
+      <button class="gold-button" onclick="showPage('guru-bhoj')">
+        NEXT CHAMBER ✦
+      </button>
+
+    </div>
+  </section>
+
+
+  <!-- PAGE 5: GURU BHOJ -->
+
+  <section class="page" id="guru-bhoj">
+    <div class="frame">
+
+      <div class="eyebrow">A SACRED FAMILY GATHERING</div>
+
+      <div class="script">Guru Bhoj</div>
+
+      <div class="divider"></div>
+
+      <h2 class="page-title">Together in Gratitude</h2>
+
+      <p class="page-text">
+        An auspicious gathering filled with blessings,
+        warmth and togetherness.
+      </p>
+
+      <div class="eyebrow">17 JANUARY 2027 · SUNDAY</div>
+
+      <div class="script">12:00 PM</div>
+
+      <button class="gold-button" onclick="showPage('sangeet')">
+        NEXT CHAMBER ✦
+      </button>
+
+    </div>
+  </section>
+
+
+  <!-- PAGE 6: SANGEET -->
+
+  <section class="page" id="sangeet">
+    <div class="frame">
+
+      <div class="eyebrow">AN EVENING OF MUSIC & JOY</div>
+
+      <div class="script">Sangeet</div>
+
+      <div class="divider"></div>
+
+      <h2 class="page-title">Bairana Sahib</h2>
+
+      <p class="page-text">
+        An evening of music, laughter and beautiful memories,
+        as our families come together to celebrate love.
+      </p>
+
+      <div class="eyebrow">17 JANUARY 2027 · SUNDAY</div>
+
+      <div class="script">7:00 PM</div>
+
+      <div class="eyebrow">BARODA BANQUET</div>
+
+      <button class="gold-button" onclick="showPage('baraat')">
+        NEXT CHAMBER ✦
+      </button>
+
+    </div>
+  </section>
+
+
+  <!-- PAGE 7: BARAAT -->
+
+  <section class="page" id="baraat">
+    <div class="frame">
+
+      <div class="eyebrow">THE GRAND ARRIVAL</div>
+
+      <div class="script">Baraat</div>
+
+      <div class="divider"></div>
+
+      <h2 class="page-title">The Celebration Begins</h2>
+
+      <p class="page-text">
+        With music, dancing and hearts full of excitement,
+        join us for the grand wedding procession.
+      </p>
+
+      <div class="eyebrow">18 JANUARY 2027 · MONDAY</div>
+
+      <div class="script">3:30 PM</div>
+
+      <div class="eyebrow">BARODA BANQUET</div>
+
+      <button class="gold-button" onclick="showPage('engagement')">
+        NEXT CHAMBER ✦
+      </button>
+
+    </div>
+  </section>
+
+
+  <!-- PAGE 8: ENGAGEMENT -->
+
+  <section class="page" id="engagement">
+    <div class="frame">
+
+      <div class="eyebrow">A PROMISE OF FOREVER</div>
+
+      <div class="script">Engagement</div>
+
+      <div class="divider"></div>
+
+      <h2 class="page-title">Two Souls, One Promise</h2>
+
+      <p class="page-text">
+        A beautiful promise, a lifetime of dreams
+        and the beginning of forever.
+      </p>
+
+      <div class="eyebrow">18 JANUARY 2027 · MONDAY</div>
+
+      <div class="script">7:00 PM</div>
+
+      <div class="eyebrow">BARODA BANQUET</div>
+
+      <button class="gold-button" onclick="showPage('wedding')">
+        NEXT CHAMBER ✦
+      </button>
+
+    </div>
+  </section>
+
+
+  <!-- PAGE 9: WEDDING -->
+
+  <section class="page" id="wedding">
+    <div class="frame">
+
+      <div class="eyebrow">THE MOST BEAUTIFUL BEGINNING</div>
+
+      <div class="script">Wedding Ceremony</div>
+
+      <div class="divider"></div>
+
+      <h2 class="page-title">Together, Forever</h2>
+
+      <p class="page-text">
+        Two families, two hearts and one beautiful journey.
+        Join us as we celebrate the sacred bond of marriage.
+      </p>
+
+      <div class="eyebrow">18 JANUARY 2027 · MONDAY</div>
+
+      <div class="script">10:30 PM</div>
+
+      <div class="eyebrow">BARODA BANQUET</div>
+
+      <div class="divider"></div>
+
+      <div class="script">Sanjay & Kunica</div>
+
+      <p class="page-text">
+        Your presence is our greatest blessing.
+      </p>
+
+      <button class="gold-button" onclick="showPage('welcome')">
+        RETURN TO WELCOME ✦
+      </button>
+
+    </div>
+  </section>
+
+
+  <div class="navigation">
+    <button class="nav-button" onclick="previousPage()">← BACK</button>
+    <button class="nav-button" onclick="showPage('welcome')">HOME</button>
+    <button class="nav-button" onclick="nextPage()">NEXT →</button>
+  </div>
 
 </main>
 
-<button class="music-control" id="musicButton"
-        onclick="toggleMusic()" style="display:none">
+<button class="music" id="musicButton" onclick="toggleMusic()">
   ♫
 </button>
-
 <script>
-let musicPlaying = false;
-let audio = null;
+
+// ALL INVITATION PAGES
+
+const pageOrder = [
+  "divine",
+  "welcome",
+  "family",
+  "guru-kirtan",
+  "guru-bhoj",
+  "sangeet",
+  "baraat",
+  "engagement",
+  "wedding"
+];
+
+let currentPage = 0;
+
+
+// OPEN THE PALACE
 
 function enterPalace() {
-  const intro = document.getElementById("intro");
+
+  const entrance = document.getElementById("entrance");
   const main = document.getElementById("main");
 
-  intro.classList.add("open");
-
-  // Music can be added here after we select a suitable track.
+  entrance.classList.add("open");
 
   setTimeout(() => {
-    intro.style.display = "none";
+
+    entrance.style.display = "none";
     main.classList.add("visible");
+
     document.getElementById("musicButton").style.display = "block";
+
+    showPage("divine");
+
     window.scrollTo(0, 0);
+
   }, 3000);
+
 }
 
+
+// SHOW A PARTICULAR PAGE
+
+function showPage(pageId) {
+
+  const pages = document.querySelectorAll(".page");
+
+  pages.forEach(page => {
+    page.classList.remove("active");
+  });
+
+  const selected = document.getElementById(pageId);
+
+  if (!selected) return;
+
+  selected.classList.add("active");
+
+  currentPage = pageOrder.indexOf(pageId);
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+}
+
+
+// NEXT PAGE
+
+function nextPage() {
+
+  if (currentPage < pageOrder.length - 1) {
+
+    currentPage++;
+
+    showPage(pageOrder[currentPage]);
+
+  }
+
+}
+
+
+// PREVIOUS PAGE
+
+function previousPage() {
+
+  if (currentPage > 0) {
+
+    currentPage--;
+
+    showPage(pageOrder[currentPage]);
+
+  }
+
+}
+
+
+// WEDDING MUSIC
+
+const weddingMusic = new Audio();
+
+weddingMusic.loop = true;
+weddingMusic.preload = "none";
+
+let musicPlaying = false;
+
 function toggleMusic() {
-  if (!audio) {
-    alert("Romantic wedding music will be added in the next upgrade!");
+
+  if (!weddingMusic.src) {
+
+    alert("Our romantic wedding music will be added soon!");
+
     return;
+
   }
 
   if (musicPlaying) {
-    audio.pause();
+
+    weddingMusic.pause();
+
     musicPlaying = false;
+
+    document.getElementById("musicButton").textContent = "♫";
+
   } else {
-    audio.play();
-    musicPlaying = true;
+
+    weddingMusic.play().then(() => {
+
+      musicPlaying = true;
+
+      document.getElementById("musicButton").textContent = "♪";
+
+    }).catch(() => {
+
+      alert("Please tap the music button again.");
+
+    });
+
   }
 
-  document.getElementById("musicButton").textContent =
-    musicPlaying ? "♫" : "♪";
 }
+
 </script>
 
 </body>
