@@ -21,6 +21,8 @@ body{
   font-family:'Playfair Display',serif;
 }
 button{font-family:'Cinzel',serif;cursor:pointer}
+a{color:inherit}
+
 #intro{
   min-height:100svh;display:grid;place-items:center;
   position:relative;overflow:hidden;
@@ -46,6 +48,7 @@ button{font-family:'Cinzel',serif;cursor:pointer}
 .door:last-child{background-position:right;transform-origin:right}
 #intro.open .door:first-child{transform:rotateY(-110deg)}
 #intro.open .door:last-child{transform:rotateY(110deg)}
+
 .intro-content{
   position:absolute;z-index:3;text-align:center;
   text-shadow:0 3px 20px #000;padding:20px;
@@ -65,12 +68,14 @@ button{font-family:'Cinzel',serif;cursor:pointer}
   border:1px solid #f7df9f;color:#28170b;
   padding:14px 24px;letter-spacing:2px;
 }
+
 #palace{
   display:none;min-height:100svh;
   background:radial-gradient(ellipse at top,#542a31,#180c16 75%);
   position:relative;
 }
 #palace.visible{display:flex;flex-direction:column}
+
 .topbar{
   display:flex;justify-content:space-between;align-items:center;
   padding:17px 18px;border-bottom:1px solid #b58a4855;
@@ -78,17 +83,21 @@ button{font-family:'Cinzel',serif;cursor:pointer}
 }
 .brand{font:17px 'Cinzel',serif;color:var(--gold)}
 .counter{font:11px 'Cinzel',serif;letter-spacing:2px;color:#d9bd83}
+
 .chamber{
   display:none;flex:1;min-height:70svh;
   padding:35px 20px 25px;text-align:center;
   align-items:center;justify-content:center;flex-direction:column;
-  animation:fade .7s ease;
 }
-.chamber.active{display:flex}
+.chamber.active{
+  display:flex;
+  animation:fade 1.5s ease both;
+}
 @keyframes fade{
-  from{opacity:0;transform:translateY(10px)}
+  from{opacity:0;transform:translateY(8px)}
   to{opacity:1;transform:translateY(0)}
 }
+
 .chamber h2{
   font:clamp(34px,8vw,60px) 'Pinyon Script',cursive;
   color:var(--gold);font-weight:400;margin:16px 0;
@@ -114,6 +123,13 @@ button{font-family:'Cinzel',serif;cursor:pointer}
   display:block;width:100%;max-width:510px;height:auto;
   max-height:48svh;object-fit:contain;margin:20px auto;
 }
+.chamber.active .divine-image{
+  animation:cinematicZoom var(--duration,10s) ease-in-out both;
+}
+@keyframes cinematicZoom{
+  from{transform:scale(1)}
+  to{transform:scale(1.06)}
+}
 .event-title{
   font:17px 'Cinzel',serif;letter-spacing:2px;color:var(--gold);
 }
@@ -122,31 +138,65 @@ button{font-family:'Cinzel',serif;cursor:pointer}
   font:13px 'Cinzel',serif;letter-spacing:2px;color:var(--gold);
   margin-top:8px;
 }
-.navigation{
-  display:flex;align-items:center;justify-content:center;
-  gap:15px;padding:18px 12px 25px;
-  border-top:1px solid #b58a4844;background:#140a10;
+
+/* CLICKABLE VENUE ADDRESSES */
+.address-label{
+  font:10px 'Cinzel',serif;
+  letter-spacing:2px;
+  color:var(--gold);
+  margin-top:18px;
 }
-.nav-button{
-  background:transparent;color:var(--gold);
-  border:1px solid #b58a48;padding:12px 17px;
-  letter-spacing:1px;font-size:11px;
+.event-address{
+  font-size:13px;
+  line-height:1.8;
+  color:#e8d5b5;
+  margin:8px auto 12px;
+  letter-spacing:.3px;
 }
-.nav-button:disabled{opacity:.25;cursor:default}
-.dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
-.dot{
-  width:7px;height:7px;border-radius:50%;
-  background:#80603c;border:0;padding:0;
+.map-link{
+  display:inline-block;
+  margin-top:5px;
+  padding:9px 13px;
+  border:1px solid #b58a48;
+  color:var(--gold);
+  text-decoration:none;
+  font:10px 'Cinzel',serif;
+  letter-spacing:1.3px;
+  transition:background .3s ease;
 }
-.dot.active{background:#f0d28d;box-shadow:0 0 8px #e7c77e}
+.map-link:hover{
+  background:#b58a4822;
+}
+
+.navigation{display:none!important}
+
+#pauseIndicator{
+  position:fixed;inset:0;z-index:8;
+  display:none;align-items:center;justify-content:center;
+  pointer-events:none;background:#0005;
+  font:13px 'Cinzel',serif;letter-spacing:3px;
+  color:var(--gold);text-shadow:0 2px 12px #000;
+}
+#palace.paused ~ #pauseIndicator{display:flex}
+
+.replay-button{
+  display:none;margin:25px auto;
+  background:linear-gradient(120deg,#a97836,#f1d28b,#a97836);
+  border:1px solid #f7df9f;color:#28170b;
+  padding:14px 25px;letter-spacing:2px;
+}
+#palace.finished .replay-button{display:block}
+
 .music{
-  position:fixed;right:15px;bottom:90px;z-index:10;
+  position:fixed;right:15px;bottom:25px;z-index:10;
   border:1px solid var(--gold);border-radius:50%;
   width:45px;height:45px;background:#21120f;color:var(--gold);
 }
+
 @media(max-width:480px){
   .chamber{padding:28px 17px}
   .chamber p{font-size:15px}
+  .event-address{font-size:12px}
 }
 </style>
 </head>
@@ -221,6 +271,15 @@ button{font-family:'Cinzel',serif;cursor:pointer}
       <div class="event-title">A MORNING OF BLESSINGS</div>
       <div class="goldline"></div>
       <div class="event-time">10:00 AM</div>
+      <div class="address-label">VENUE · OUR RESIDENCE</div>
+      <div class="event-address">
+        504, The Prime, Opp. Pancham Elite,<br>
+        Khodiyar Nagar, Vadodara.
+      </div>
+      <a class="map-link" target="_blank" rel="noopener"
+        href="https://www.google.com/maps/search/?api=1&query=504%2C%20The%20Prime%2C%20Opp%20Pancham%20Elite%2C%20Khodiyar%20Nagar%2C%20Vadodara">
+        OPEN IN GOOGLE MAPS ↗
+      </a>
     </div>
   </section>
 
@@ -232,6 +291,15 @@ button{font-family:'Cinzel',serif;cursor:pointer}
       <div class="event-title">TOGETHER IN GRATITUDE</div>
       <div class="goldline"></div>
       <div class="event-time">12:00 PM</div>
+      <div class="address-label">VENUE · OUR RESIDENCE</div>
+      <div class="event-address">
+        504, The Prime, Opp. Pancham Elite,<br>
+        Khodiyar Nagar, Vadodara.
+      </div>
+      <a class="map-link" target="_blank" rel="noopener"
+        href="https://www.google.com/maps/search/?api=1&query=504%2C%20The%20Prime%2C%20Opp%20Pancham%20Elite%2C%20Khodiyar%20Nagar%2C%20Vadodara">
+        OPEN IN GOOGLE MAPS ↗
+      </a>
     </div>
   </section>
 
@@ -243,8 +311,16 @@ button{font-family:'Cinzel',serif;cursor:pointer}
       <div class="event-title">SANGEET / BAIRANA SAHIB</div>
       <div class="goldline"></div>
       <div class="event-time">7:00 PM</div>
-      <p>Baroda Banquet</p>
       <p>An evening filled with music, dance and celebration.</p>
+      <div class="address-label">VENUE · BARODA BANQUET</div>
+      <div class="event-address">
+        NH Son Avenue, Sardar Estate,<br>
+        New VIP Road, Vadodara.
+      </div>
+      <a class="map-link" target="_blank" rel="noopener"
+        href="https://www.google.com/maps/search/?api=1&query=NH%20Son%20Avenue%2C%20Sardar%20Estate%2C%20New%20VIP%20Road%2C%20Vadodara">
+        OPEN IN GOOGLE MAPS ↗
+      </a>
     </div>
   </section>
 
@@ -256,7 +332,15 @@ button{font-family:'Cinzel',serif;cursor:pointer}
       <div class="event-title">THE CELEBRATION BEGINS</div>
       <div class="goldline"></div>
       <div class="event-time">3:30 PM</div>
-      <p>Baroda Banquet</p>
+      <div class="address-label">VENUE · OUR RESIDENCE</div>
+      <div class="event-address">
+        504, The Prime, Opp. Pancham Elite,<br>
+        Khodiyar Nagar, Vadodara.
+      </div>
+      <a class="map-link" target="_blank" rel="noopener"
+        href="https://www.google.com/maps/search/?api=1&query=504%2C%20The%20Prime%2C%20Opp%20Pancham%20Elite%2C%20Khodiyar%20Nagar%2C%20Vadodara">
+        OPEN IN GOOGLE MAPS ↗
+      </a>
     </div>
   </section>
 
@@ -270,7 +354,15 @@ button{font-family:'Cinzel',serif;cursor:pointer}
       <div class="event-title">A PROMISE OF FOREVER</div>
       <div class="goldline"></div>
       <div class="event-time">7:00 PM</div>
-      <p>Baroda Banquet</p>
+      <div class="address-label">VENUE · BARODA BANQUET</div>
+      <div class="event-address">
+        NH Son Avenue, Sardar Estate,<br>
+        New VIP Road, Vadodara.
+      </div>
+      <a class="map-link" target="_blank" rel="noopener"
+        href="https://www.google.com/maps/search/?api=1&query=NH%20Son%20Avenue%2C%20Sardar%20Estate%2C%20New%20VIP%20Road%2C%20Vadodara">
+        OPEN IN GOOGLE MAPS ↗
+      </a>
     </div>
   </section>
 
@@ -284,7 +376,15 @@ button{font-family:'Cinzel',serif;cursor:pointer}
       <div class="event-title">THE SACRED UNION</div>
       <div class="goldline"></div>
       <div class="event-time">10:30 PM</div>
-      <p>Baroda Banquet</p>
+      <div class="address-label">VENUE · BARODA BANQUET</div>
+      <div class="event-address">
+        NH Son Avenue, Sardar Estate,<br>
+        New VIP Road, Vadodara.
+      </div>
+      <a class="map-link" target="_blank" rel="noopener"
+        href="https://www.google.com/maps/search/?api=1&query=NH%20Son%20Avenue%2C%20Sardar%20Estate%2C%20New%20VIP%20Road%2C%20Vadodara">
+        OPEN IN GOOGLE MAPS ↗
+      </a>
     </div>
   </section>
 
@@ -306,85 +406,170 @@ button{font-family:'Cinzel',serif;cursor:pointer}
     <p>With love, we invite you to be part of our forever.</p>
     <div class="eyebrow">18 · 01 · 2027</div>
     <p style="font-size:28px;color:var(--gold)">♥</p>
+    <button class="replay-button" onclick="replayInvitation()">
+      ↻ REPLAY INVITATION
+    </button>
   </section>
-
-  <footer class="navigation">
-    <button class="nav-button" id="prev" onclick="move(-1)">‹ PREVIOUS</button>
-    <div class="dots" id="dots"></div>
-    <button class="nav-button" id="next" onclick="move(1)">NEXT ›</button>
-  </footer>
 
 </main>
 
-<button class="music" id="musicButton" onclick="toggleMusic()" style="display:none">♫</button>
-<audio id="audio" src="wedding-instrumental.mp3" loop></audio>
+<div id="pauseIndicator">Ⅱ &nbsp; PAUSED · TAP TO RESUME</div>
+
+<button class="music" id="musicButton"
+  onclick="toggleMusic()" style="display:none">♫</button>
+
+<audio id="audio" src="wedding-instrumental.mp3"
+  loop preload="auto"></audio>
 
 <script>
-let current=0;
-let playing=false;
-const chambers=[...document.querySelectorAll('.chamber')];
+let current = 0;
+let playing = false;
+let started = false;
+let timer = null;
+let nextAt = 0;
+let remaining = 9000;
 
-function render(){
-  chambers.forEach((c,i)=>c.classList.toggle('active',i===current));
-  document.getElementById('counter').textContent=
-    `CHAMBER ${current+1} / ${chambers.length}`;
-  document.getElementById('prev').disabled=current===0;
-  document.getElementById('next').disabled=current===chambers.length-1;
+const chambers = [...document.querySelectorAll('.chamber')];
+const palace = document.getElementById('palace');
+const audio = document.getElementById('audio');
 
-  document.querySelectorAll('.dot').forEach((d,i)=>{
-    d.classList.toggle('active',i===current);
+/* DISPLAY TIME FOR EACH CHAMBER IN SECONDS */
+const durations = [
+  9,  // 1. Shiv & Parvati
+  10, // 2. Welcome
+  12, // 3. Family
+  9,  // 4. Guru Kirtan
+  9,  // 5. Guru Bhoj
+  12, // 6. Sangeet
+  10, // 7. Baraat
+  12, // 8. Engagement
+  14, // 9. Wedding
+  10, // 10. Venue
+  0   // 11. Closing - stays until Replay
+];
+
+function render() {
+  chambers.forEach((c, i) => {
+    c.classList.toggle('active', i === current);
+    c.style.setProperty('--duration', durations[i] + 's');
   });
+
+  document.getElementById('counter').textContent =
+    `CHAMBER ${current + 1} / ${chambers.length}`;
+
+  palace.classList.toggle('finished', current === chambers.length - 1);
 }
 
-function move(direction){
-  current=Math.max(0,Math.min(chambers.length-1,current+direction));
-  render();
+function scheduleNext() {
+  clearTimeout(timer);
+
+  if (!playing || current === chambers.length - 1) {
+    if (current === chambers.length - 1) {
+      playing = false;
+      audio.pause();
+    }
+    return;
+  }
+
+  nextAt = Date.now() + remaining;
+
+  timer = setTimeout(() => {
+    current++;
+    remaining = durations[current] * 1000;
+    render();
+    scheduleNext();
+  }, remaining);
 }
 
-function enterPalace(){
-  const intro=document.getElementById('intro');
+function pauseInvitation() {
+  if (!started || !playing) return;
+
+  clearTimeout(timer);
+  remaining = Math.max(0, nextAt - Date.now());
+
+  playing = false;
+  audio.pause();
+  palace.classList.add('paused');
+}
+
+function resumeInvitation() {
+  if (!started || playing || current === chambers.length - 1) return;
+
+  playing = true;
+  palace.classList.remove('paused');
+
+  audio.play().catch(() => {});
+  scheduleNext();
+}
+
+function togglePlayback() {
+  if (!started || current === chambers.length - 1) return;
+
+  if (playing) {
+    pauseInvitation();
+  } else {
+    resumeInvitation();
+  }
+}
+
+function enterPalace() {
+  if (started) return;
+
+  const intro = document.getElementById('intro');
   intro.classList.add('open');
 
-  setTimeout(()=>{
-    intro.style.display='none';
-    document.getElementById('palace').classList.add('visible');
-    document.getElementById('musicButton').style.display='block';
+  audio.play().catch(() => {});
+
+  setTimeout(() => {
+    intro.style.display = 'none';
+    palace.classList.add('visible');
+
+    document.getElementById('musicButton').style.display = 'block';
+
+    current = 0;
+    remaining = durations[0] * 1000;
+    started = true;
+    playing = true;
+
     render();
-  },2900);
-
-  const audio=document.getElementById('audio');
-  audio.play().then(()=>{
-    playing=true;
-    updateMusic();
-  }).catch(()=>{});
+    scheduleNext();
+  }, 2900);
 }
 
-function updateMusic(){
-  document.getElementById('musicButton').textContent=playing?'♫':'♪';
-}
-
-function toggleMusic(){
-  const audio=document.getElementById('audio');
-  if(playing){
-    audio.pause();
-    playing=false;
-  }else{
-    audio.play().then(()=>{
-      playing=true;
-      updateMusic();
-    }).catch(()=>{});
-  }
+function toggleMusic() {
+  audio.muted = !audio.muted;
   updateMusic();
 }
 
-const dots=document.getElementById('dots');
-chambers.forEach((c,i)=>{
-  const b=document.createElement('button');
-  b.className='dot';
-  b.setAttribute('aria-label','Go to chamber '+(i+1));
-  b.onclick=()=>{current=i;render();};
-  dots.appendChild(b);
+function updateMusic() {
+  document.getElementById('musicButton').textContent =
+    audio.muted ? '×' : '♫';
+}
+
+function replayInvitation() {
+  current = 0;
+  remaining = durations[0] * 1000;
+  playing = true;
+  started = true;
+
+  palace.classList.remove('finished', 'paused');
+
+  audio.currentTime = 0;
+  audio.muted = false;
+  updateMusic();
+  audio.play().catch(() => {});
+
+  render();
+  scheduleNext();
+}
+
+/* TAP ANYWHERE TO PAUSE OR RESUME.
+   MAP LINKS AND BUTTONS KEEP THEIR OWN ACTIONS. */
+palace.addEventListener('click', (event) => {
+  if (event.target.closest('button, a')) return;
+  togglePlayback();
 });
+
 render();
 </script>
 
