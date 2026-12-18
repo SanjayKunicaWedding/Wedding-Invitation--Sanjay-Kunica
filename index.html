@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,20 +21,20 @@ body{
 }
 button{font-family:'Cinzel',serif;cursor:pointer}
 
-/* ROYAL PALACE ENTRANCE */
+/* PALACE DOOR ENTRANCE */
 #intro{
   min-height:100svh;
   display:grid;
   place-items:center;
   position:relative;
   overflow:hidden;
-  background:#170b12 url('palace-doors.jpg') center/cover no-repeat;
+  background:#170b12;
 }
 #intro:after{
   content:"";
   position:absolute;
   inset:0;
-  background:#09060955;
+  background:#09060922;
   pointer-events:none;
 }
 .palace-doors{
@@ -48,23 +47,27 @@ button{font-family:'Cinzel',serif;cursor:pointer}
 .door{
   width:50%;
   height:100%;
-  background-image:url('palace-doors.jpg');
+  background-image:url('assets/palace-doors.jpg');
   background-size:200% 100%;
+  background-repeat:no-repeat;
   border:3px solid #c49a54;
   box-shadow:inset 0 0 35px #000;
   transition:transform 3s cubic-bezier(.7,0,.2,1);
-  backface-visibility:hidden;
 }
 .door:first-child{
-  background-position:left;
+  background-position:left center;
   transform-origin:left;
 }
 .door:last-child{
-  background-position:right;
+  background-position:right center;
   transform-origin:right;
 }
-#intro.open .door:first-child{transform:rotateY(-110deg)}
-#intro.open .door:last-child{transform:rotateY(110deg)}
+#intro.open .door:first-child{
+  transform:rotateY(-110deg);
+}
+#intro.open .door:last-child{
+  transform:rotateY(110deg);
+}
 
 .intro-content{
   position:absolute;
@@ -96,7 +99,7 @@ button{font-family:'Cinzel',serif;cursor:pointer}
   letter-spacing:2px;
 }
 
-/* INVITATION */
+/* ORIGINAL PALACE DESIGN */
 #palace{
   display:none;
   min-height:100svh;
@@ -136,6 +139,7 @@ button{font-family:'Cinzel',serif;cursor:pointer}
   animation:fade .7s ease;
 }
 .chamber.active{display:flex}
+
 @keyframes fade{
   from{opacity:0;transform:translateY(10px)}
   to{opacity:1;transform:translateY(0)}
@@ -169,30 +173,26 @@ button{font-family:'Cinzel',serif;cursor:pointer}
   background:linear-gradient(140deg,#ffffff0b,#a9783619);
   box-shadow:inset 0 0 35px #d5a9510c;
 }
-
-/* SHIVA-PARVATI IMAGE */
 .divine-image{
   display:block;
   width:100%;
-  max-width:460px;
+  max-width:510px;
   height:auto;
-  max-height:55svh;
+  max-height:48svh;
+  object-fit:contain;
+  margin:20px auto;
+}
+
+/* ADDED: ENGAGEMENT PHOTO */
+.engagement-image{
+  display:block;
+  width:100%;
+  max-width:440px;
+  max-height:48svh;
+  height:auto;
   object-fit:contain;
   margin:20px auto;
   border:1px solid #d3ad6688;
-}
-
-/* WEDDING CEREMONY IMAGE */
-.wedding-image{
-  display:block;
-  width:100%;
-  max-width:390px;
-  max-height:58svh;
-  height:auto;
-  object-fit:contain;
-  margin:20px auto 5px;
-  border:1px solid #d3ad6688;
-  box-shadow:0 8px 30px #0005;
 }
 
 .event-title{
@@ -228,7 +228,10 @@ button{font-family:'Cinzel',serif;cursor:pointer}
   letter-spacing:1px;
   font-size:11px;
 }
-.nav-button:disabled{opacity:.25;cursor:default}
+.nav-button:disabled{
+  opacity:.25;
+  cursor:default;
+}
 .dots{
   display:flex;
   gap:6px;
@@ -262,7 +265,6 @@ button{font-family:'Cinzel',serif;cursor:pointer}
 @media(max-width:480px){
   .chamber{padding:28px 17px}
   .chamber p{font-size:15px}
-  .wedding-image{max-height:52svh}
 }
 </style>
 </head>
@@ -271,6 +273,7 @@ button{font-family:'Cinzel',serif;cursor:pointer}
 
 <!-- ROYAL PALACE ENTRANCE -->
 <div id="intro">
+
   <div class="palace-doors">
     <div class="door"></div>
     <div class="door"></div>
@@ -278,11 +281,18 @@ button{font-family:'Cinzel',serif;cursor:pointer}
 
   <div class="intro-content">
     <div class="eyebrow">A ROYAL CELEBRATION OF LOVE</div>
+
     <h1>Sanjay & Kunica</h1>
+
     <div class="goldline"></div>
+
     <div class="eyebrow">18 JANUARY 2027</div>
+
     <br><br>
-    <button class="gold-button" onclick="enterPalace()">ENTER THE PALACE ✦</button>
+
+    <button class="gold-button" onclick="enterPalace()">
+      ENTER THE PALACE ✦
+    </button>
   </div>
 </div>
 
@@ -293,48 +303,61 @@ button{font-family:'Cinzel',serif;cursor:pointer}
   <div class="counter" id="counter">CHAMBER 1 / 11</div>
 </header>
 
-<!-- CHAMBER 1: SHIVA PARVATI -->
+<!-- CHAMBER 1 -->
 <section class="chamber active">
   <div class="eyebrow">WITH DIVINE BLESSINGS</div>
   <h2>Shiv & Parvati</h2>
+
   <div class="panel">
-    <img class="divine-image"
-      src="shiv-parvati-panigrahan.jpg"
-      alt="Shiva and Parvati holding hands in the Panigrahan ritual">
+    <img class="divine-image" src="shiv-parvati.gif"
+      alt="Shiva and Parvati Panigrahan ceremony">
+
     <p>May the eternal bond of Lord Shiva and Goddess Parvati bless this sacred union with love, devotion and togetherness.</p>
+
     <div class="goldline"></div>
     <div class="eyebrow">A UNION BLESSED BY THE DIVINE</div>
   </div>
 </section>
 
-<!-- CHAMBER 2: WELCOME -->
+<!-- CHAMBER 2 -->
 <section class="chamber">
   <div class="eyebrow">A NEW CHAPTER BEGINS</div>
   <h2>With immense joy</h2>
+
   <p>Together with our families, we warmly invite you to join us as we celebrate the beginning of a beautiful journey. Your presence, blessings and love will make our special moments even more memorable.</p>
+
   <div class="names">Sanjay<small>&</small>Kunica</div>
+
   <div class="goldline"></div>
   <div class="eyebrow">TWO HEARTS · ONE FOREVER</div>
   <p>18 · 01 · 2027</p>
 </section>
 
-<!-- CHAMBER 3: FAMILY -->
+<!-- CHAMBER 3 -->
 <section class="chamber">
   <div class="eyebrow">WITH THE BLESSINGS OF</div>
   <h2>Our Families</h2>
+
   <div class="panel">
     <p>Mr. Kishor Radhawani<br>& Mrs. Rekha Radhawani</p>
+
     <div class="goldline"></div>
+
     <p>Mr. Bharat Vidhani<br>& Mrs. Anita Vidhani</p>
+
     <div class="goldline"></div>
-    <p>In loving memory of<br>Late Mr. Shyamlal B. Radhawani<br>& Late Mrs. Rajkumari S. Radhawani</p>
+
+    <p>In loving memory of<br>
+    Late Mr. Shyamlal B. Radhawani<br>
+    & Late Mrs. Rajkumari S. Radhawani</p>
   </div>
 </section>
 
-<!-- CHAMBER 4: GURU KIRTAN -->
+<!-- CHAMBER 4 -->
 <section class="chamber">
   <div class="eyebrow">17 JANUARY 2027 · SUNDAY</div>
   <h2>Guru Kirtan</h2>
+
   <div class="panel">
     <div class="event-title">A MORNING OF BLESSINGS</div>
     <div class="goldline"></div>
@@ -342,10 +365,11 @@ button{font-family:'Cinzel',serif;cursor:pointer}
   </div>
 </section>
 
-<!-- CHAMBER 5: GURU BHOJ -->
+<!-- CHAMBER 5 -->
 <section class="chamber">
   <div class="eyebrow">17 JANUARY 2027 · SUNDAY</div>
   <h2>Guru Bhoj</h2>
+
   <div class="panel">
     <div class="event-title">TOGETHER IN GRATITUDE</div>
     <div class="goldline"></div>
@@ -353,10 +377,11 @@ button{font-family:'Cinzel',serif;cursor:pointer}
   </div>
 </section>
 
-<!-- CHAMBER 6: SANGEET -->
+<!-- CHAMBER 6 -->
 <section class="chamber">
   <div class="eyebrow">17 JANUARY 2027 · SUNDAY</div>
   <h2>Sangeet</h2>
+
   <div class="panel">
     <div class="event-title">SANGEET / BAIRANA SAHIB</div>
     <div class="goldline"></div>
@@ -366,10 +391,11 @@ button{font-family:'Cinzel',serif;cursor:pointer}
   </div>
 </section>
 
-<!-- CHAMBER 7: BARAAT -->
+<!-- CHAMBER 7 -->
 <section class="chamber">
   <div class="eyebrow">18 JANUARY 2027 · MONDAY</div>
   <h2>The Baraat</h2>
+
   <div class="panel">
     <div class="event-title">THE CELEBRATION BEGINS</div>
     <div class="goldline"></div>
@@ -382,72 +408,93 @@ button{font-family:'Cinzel',serif;cursor:pointer}
 <section class="chamber">
   <div class="eyebrow">18 JANUARY 2027 · MONDAY</div>
   <h2>Engagement</h2>
+
   <div class="panel">
     <div class="event-title">A PROMISE OF FOREVER</div>
+
+    <!-- NEW ENGAGEMENT PHOTO -->
+    <img class="engagement-image"
+      src="assets/engagement-rings.jpg"
+      alt="Engagement rings resting in the couple's hands">
+
     <div class="goldline"></div>
     <div class="event-time">7:00 PM</div>
     <p>Baroda Banquet</p>
   </div>
 </section>
 
-<!-- CHAMBER 9: WEDDING -->
+<!-- CHAMBER 9 -->
 <section class="chamber">
   <div class="eyebrow">18 JANUARY 2027 · MONDAY</div>
   <h2>The Wedding</h2>
+
   <div class="panel">
     <div class="event-title">THE SACRED UNION</div>
-    <img class="wedding-image"
-      src="wedding-ceremony.jpg"
-      alt="Wedding ceremony artwork showing the bride and groom holding hands">
+    <div class="goldline"></div>
     <div class="event-time">10:30 PM</div>
     <p>Baroda Banquet</p>
   </div>
 </section>
 
-<!-- CHAMBER 10: VENUE -->
+<!-- CHAMBER 10 -->
 <section class="chamber">
   <div class="eyebrow">THE WEDDING VENUE</div>
   <h2>Baroda Banquet</h2>
+
   <div class="panel">
     <p>We look forward to celebrating these beautiful moments with you and your family.</p>
   </div>
 </section>
 
-<!-- CHAMBER 11: CLOSING -->
+<!-- CHAMBER 11 -->
 <section class="chamber">
   <div class="eyebrow">YOUR PRESENCE IS OUR PRESENT</div>
   <h2>With Love</h2>
+
   <div class="names">Sanjay<small>&</small>Kunica</div>
+
   <div class="goldline"></div>
+
   <p>With love, we invite you to be part of our forever.</p>
+
   <div class="eyebrow">18 · 01 · 2027</div>
-  <p style="font-size:28px;color:var(--gold)">♥</p>
+  <p style="font-size:28px;color:var(--gold)">♥️</p>
 </section>
 
 <footer class="navigation">
   <button class="nav-button" id="prev" onclick="move(-1)">‹ PREVIOUS</button>
+
   <div class="dots" id="dots"></div>
+
   <button class="nav-button" id="next" onclick="move(1)">NEXT ›</button>
 </footer>
 
 </main>
 
-<button class="music" id="musicButton" onclick="toggleMusic()" style="display:none">♫</button>
+<button class="music" id="musicButton"
+  onclick="toggleMusic()" style="display:none">♫</button>
+
 <audio id="audio" src="wedding-instrumental.mp3" loop></audio>
 
 <script>
 let current=0;
 let playing=false;
+
 const chambers=[...document.querySelectorAll('.chamber')];
 
 function render(){
-  chambers.forEach((c,i)=>c.classList.toggle('active',i===current));
+
+  chambers.forEach((c,i)=>
+    c.classList.toggle('active',i===current)
+  );
 
   document.getElementById('counter').textContent=
     `CHAMBER ${current+1} / ${chambers.length}`;
 
   document.getElementById('prev').disabled=current===0;
-  document.getElementById('next').disabled=current===chambers.length-1;
+
+  document.getElementById('next').disabled=
+    current===chambers.length-1;
 
   document.querySelectorAll('.dot').forEach((d,i)=>{
     d.classList.toggle('active',i===current);
@@ -455,42 +502,67 @@ function render(){
 }
 
 function move(direction){
-  current=Math.max(0,Math.min(chambers.length-1,current+direction));
+
+  current=Math.max(
+    0,
+    Math.min(chambers.length-1,current+direction)
+  );
+
   render();
 }
 
 function enterPalace(){
+
   const intro=document.getElementById('intro');
+
   intro.classList.add('open');
 
   setTimeout(()=>{
+
     intro.style.display='none';
-    document.getElementById('palace').classList.add('visible');
-    document.getElementById('musicButton').style.display='block';
+
+    document.getElementById('palace')
+      .classList.add('visible');
+
+    document.getElementById('musicButton')
+      .style.display='block';
+
     render();
+
   },2900);
 
   const audio=document.getElementById('audio');
+
   audio.play().then(()=>{
+
     playing=true;
     updateMusic();
+
   }).catch(()=>{});
 }
 
 function updateMusic(){
-  document.getElementById('musicButton').textContent=playing?'♫':'♪';
+
+  document.getElementById('musicButton').textContent=
+    playing?'♫':'♪';
 }
 
 function toggleMusic(){
+
   const audio=document.getElementById('audio');
 
   if(playing){
+
     audio.pause();
     playing=false;
+
   }else{
+
     audio.play().then(()=>{
+
       playing=true;
       updateMusic();
+
     }).catch(()=>{});
   }
 
@@ -500,13 +572,18 @@ function toggleMusic(){
 const dots=document.getElementById('dots');
 
 chambers.forEach((c,i)=>{
+
   const b=document.createElement('button');
+
   b.className='dot';
+
   b.setAttribute('aria-label','Go to chamber '+(i+1));
+
   b.onclick=()=>{
     current=i;
     render();
   };
+
   dots.appendChild(b);
 });
 
