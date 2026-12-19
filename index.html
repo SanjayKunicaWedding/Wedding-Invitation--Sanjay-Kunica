@@ -209,6 +209,54 @@ a{color:inherit}
   background:#b58a4822;
 }
 
+/* COMPACT EVENT LAYOUT – SANGEET ONWARDS */
+.event-chamber{
+  padding:18px 16px 12px;
+  justify-content:flex-start;
+}
+.event-chamber h2{
+  margin:8px 0;
+}
+.event-chamber .event-tagline{
+  margin:4px auto 12px;
+}
+.event-chamber .panel{
+  padding:14px 15px;
+}
+.event-chamber .event-time{
+  display:inline-block;
+  margin:5px auto 12px;
+  padding:7px 18px;
+  border:1px solid #d9b66b99;
+  background:linear-gradient(
+    110deg,#e7c77e22,#fff0d255,#e7c77e22
+  );
+  color:#ffe6a6;
+  font-size:16px;
+  letter-spacing:2px;
+  text-shadow:0 0 12px #e7c77e99;
+  box-shadow:0 0 12px #e7c77e33;
+}
+.event-chamber .divine-image{
+  max-height:24svh;
+  width:100%;
+  object-fit:contain;
+  margin:10px auto;
+}
+.event-chamber .goldline{
+  margin:10px auto;
+}
+.event-chamber .address-label{
+  margin-top:10px;
+}
+.event-chamber .event-address{
+  margin:5px auto 8px;
+  line-height:1.55;
+}
+.event-chamber .map-link{
+  margin-top:3px;
+}
+
 .navigation{display:none!important}
 
 #pauseIndicator{
@@ -238,6 +286,19 @@ a{color:inherit}
   .chamber{padding:28px 17px}
   .chamber p{font-size:15px}
   .event-address{font-size:12px}
+
+  .event-chamber{
+    padding:15px 12px 10px;
+  }
+  .event-chamber .panel{
+    padding:12px;
+  }
+  .event-chamber .divine-image{
+    max-height:22svh;
+  }
+  .event-chamber p{
+    font-size:14px;
+  }
 }
 </style>
 </head>
@@ -345,19 +406,17 @@ a{color:inherit}
   </section>
 
   <!-- CHAMBER 6: SANGEET -->
-  <section class="chamber">
+  <section class="chamber event-chamber">
     <div class="eyebrow date-highlight">17 JANUARY 2027 · SUNDAY</div>
     <h2>Sangeet</h2>
     <div class="event-tagline">
       Thodi masti, thoda pyaar… aaj naachega poora parivaar!
     </div>
     <div class="panel">
+      <div class="event-title">SANGEET / BAIRANA SAHIB</div>
+      <div class="event-time">7:00 PM</div>
       <img class="divine-image" src="sangeet.jpg.JPG"
         alt="Sangeet celebration">
-
-      <div class="event-title">SANGEET / BAIRANA SAHIB</div>
-      <div class="goldline"></div>
-      <div class="event-time">7:00 PM</div>
       <p>An evening filled with music, dance and celebration.</p>
       <div class="address-label">VENUE · BARODA BANQUET</div>
       <div class="event-address">
@@ -372,7 +431,7 @@ a{color:inherit}
   </section>
 
   <!-- CHAMBER 7: BARAAT -->
-  <section class="chamber">
+  <section class="chamber event-chamber">
     <div class="eyebrow date-highlight">18 JANUARY 2027 · MONDAY</div>
     <h2>The Baraat</h2>
     <div class="event-tagline">
@@ -380,8 +439,8 @@ a{color:inherit}
     </div>
     <div class="panel">
       <div class="event-title">THE CELEBRATION BEGINS</div>
-      <div class="goldline"></div>
       <div class="event-time">3:30 PM</div>
+      <div class="goldline"></div>
       <div class="address-label">VENUE · OUR RESIDENCE</div>
       <div class="event-address">
         504, The Prime, Opp. Pancham Elite,<br>
@@ -395,19 +454,17 @@ a{color:inherit}
   </section>
 
   <!-- CHAMBER 8: ENGAGEMENT -->
-  <section class="chamber">
+  <section class="chamber event-chamber">
     <div class="eyebrow date-highlight">18 JANUARY 2027 · MONDAY</div>
     <h2>Engagement</h2>
     <div class="event-tagline">
       Do dil, ek vaada… aur saath nibhaane ka iraada!
     </div>
     <div class="panel">
+      <div class="event-title">A PROMISE OF FOREVER</div>
+      <div class="event-time">7:00 PM</div>
       <img class="divine-image" src="engagement-rings.jpg.JPG"
         alt="Engagement Rings">
-
-      <div class="event-title">A PROMISE OF FOREVER</div>
-      <div class="goldline"></div>
-      <div class="event-time">7:00 PM</div>
       <div class="address-label">VENUE · BARODA BANQUET</div>
       <div class="event-address">
         NH Son Avenue, Sardar Estate,<br>
@@ -421,19 +478,17 @@ a{color:inherit}
   </section>
 
   <!-- CHAMBER 9: WEDDING -->
-  <section class="chamber">
+  <section class="chamber event-chamber">
     <div class="eyebrow date-highlight">18 JANUARY 2027 · MONDAY</div>
     <h2>The Wedding</h2>
     <div class="event-tagline">
       Saat phere, saat vachan, ek janam ka nahi… har janam ka bandhan.
     </div>
     <div class="panel">
+      <div class="event-title">THE SACRED UNION</div>
+      <div class="event-time">10:30 PM</div>
       <img class="divine-image" src="wedding-ceremony.jpg"
         alt="Sanjay and Kunica wedding ceremony">
-
-      <div class="event-title">THE SACRED UNION</div>
-      <div class="goldline"></div>
-      <div class="event-time">10:30 PM</div>
       <div class="address-label">VENUE · BARODA BANQUET</div>
       <div class="event-address">
         NH Son Avenue, Sardar Estate,<br>
