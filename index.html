@@ -207,35 +207,35 @@ a{color:inherit}
 }
 .map-link:hover{background:#b58a4822}
 
-/* COMPACT FUNCTION CHAMBERS */
+/* BALANCED FUNCTION CHAMBERS */
 .event-chamber{
   min-height:0;
-  padding:10px 14px 12px;
+  padding:16px 16px 18px;
   justify-content:flex-start;
   flex:1;
 }
 .event-chamber h2{
-  margin:5px 0;
-  line-height:1.05;
+  margin:9px 0;
+  line-height:1.1;
 }
 .event-chamber .event-tagline{
-  margin:3px auto 8px;
-  line-height:1.4;
-  font-size:14px;
+  margin:5px auto 12px;
+  line-height:1.55;
+  font-size:15px;
 }
 .event-chamber .panel{
   display:flex;
   flex-direction:column;
   align-items:center;
-  padding:10px 14px;
+  padding:16px 16px;
 }
 
-/* TIME IS ALWAYS AT THE TOP OF THE EVENT PANEL */
+/* TIME HIGHLIGHTED AT TOP */
 .event-chamber .event-time{
   order:-2;
   display:inline-block;
-  margin:0 auto 8px;
-  padding:7px 18px;
+  margin:0 auto 10px;
+  padding:8px 20px;
   border:1px solid #d9b66b99;
   background:linear-gradient(
     110deg,#e7c77e22,#fff0d255,#e7c77e22
@@ -248,26 +248,26 @@ a{color:inherit}
 }
 .event-chamber .event-title{order:-1}
 .event-chamber .divine-image{
-  max-height:17svh;
+  max-height:25svh;
   width:100%;
   object-fit:contain;
-  margin:7px auto;
+  margin:11px auto;
 }
 .event-chamber .panel p{
-  font-size:13px;
-  line-height:1.45;
-  margin:5px auto;
+  font-size:14px;
+  line-height:1.6;
+  margin:7px auto;
 }
-.event-chamber .goldline{margin:7px auto}
-.event-chamber .address-label{margin-top:7px}
+.event-chamber .goldline{margin:10px auto}
+.event-chamber .address-label{margin-top:10px}
 .event-chamber .event-address{
-  margin:4px auto 5px;
-  line-height:1.4;
+  margin:6px auto 8px;
+  line-height:1.6;
   font-size:12px;
 }
 .event-chamber .map-link{
-  margin-top:3px;
-  padding:7px 11px;
+  margin-top:4px;
+  padding:8px 12px;
 }
 
 .navigation{display:none!important}
@@ -295,6 +295,7 @@ a{color:inherit}
   width:45px;height:45px;background:#21120f;color:var(--gold);
 }
 
+/* MOBILE BALANCED SPACING */
 @media(max-width:480px){
   .chamber{padding:28px 17px}
   .chamber p{font-size:15px}
@@ -302,34 +303,41 @@ a{color:inherit}
 
   .event-chamber{
     min-height:0;
-    padding:8px 10px 10px;
+    padding:12px 12px 14px;
+  }
+  .event-chamber h2{
+    margin:7px 0;
   }
   .event-chamber .event-tagline{
-    font-size:13px;
-    margin:2px auto 6px;
+    font-size:14px;
+    margin:4px auto 9px;
   }
   .event-chamber .panel{
-    padding:9px 10px;
+    padding:13px 12px;
   }
   .event-chamber .event-time{
     font-size:15px;
-    padding:6px 16px;
-    margin-bottom:6px;
+    padding:7px 18px;
+    margin-bottom:8px;
   }
   .event-chamber .divine-image{
-    max-height:15svh;
-    margin:5px auto;
+    max-height:22svh;
+    margin:8px auto;
   }
-  .event-chamber .address-label{margin-top:5px}
+  .event-chamber .panel p{
+    font-size:13px;
+    line-height:1.5;
+  }
+  .event-chamber .address-label{
+    margin-top:8px;
+  }
   .event-chamber .event-address{
-    font-size:11px;
-    margin:3px auto 4px;
-  }
-  .event-chamber .map-link{
-    padding:6px 10px;
-    font-size:9px;
+    font-size:12px;
+    line-height:1.5;
+    margin:5px auto 6px;
   }
 }
+
 </style>
 </head>
 
