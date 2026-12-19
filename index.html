@@ -99,24 +99,34 @@ a{color:inherit}
 }
 
 #palace{
-  display:none;min-height:100svh;
+  display:none;
+  min-height:100svh;
   background:radial-gradient(ellipse at top,#542a31,#180c16 75%);
   position:relative;
 }
-#palace.visible{display:flex;flex-direction:column}
+#palace.visible{
+  display:flex;
+  flex-direction:column;
+}
 
 .topbar{
   display:flex;justify-content:space-between;align-items:center;
   padding:17px 18px;border-bottom:1px solid #b58a4855;
   background:#140a10;
+  flex-shrink:0;
 }
 .brand{font:17px 'Cinzel',serif;color:var(--gold)}
 .counter{font:11px 'Cinzel',serif;letter-spacing:2px;color:#d9bd83}
 
 .chamber{
-  display:none;flex:1;min-height:70svh;
-  padding:35px 20px 25px;text-align:center;
-  align-items:center;justify-content:center;flex-direction:column;
+  display:none;
+  flex:1;
+  min-height:70svh;
+  padding:35px 20px 25px;
+  text-align:center;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
 }
 .chamber.active{
   display:flex;
@@ -143,7 +153,8 @@ a{color:inherit}
   display:block;font:italic 25px 'Playfair Display',serif;color:var(--cream);
 }
 .panel{
-  width:min(100%,570px);padding:25px 18px;
+  width:min(100%,570px);
+  padding:25px 18px;
   border:1px solid #d3ad6688;
   background:linear-gradient(140deg,#ffffff0b,#a9783619);
   box-shadow:inset 0 0 35px #d5a9510c;
@@ -172,11 +183,14 @@ a{color:inherit}
 }
 
 .event-title{
-  font:17px 'Cinzel',serif;letter-spacing:2px;color:var(--gold);
+  font:17px 'Cinzel',serif;
+  letter-spacing:2px;
+  color:var(--gold);
 }
 .event-date{font-size:14px;line-height:2;color:var(--cream)}
 .event-time{
-  font:13px 'Cinzel',serif;letter-spacing:2px;color:var(--gold);
+  font:13px 'Cinzel',serif;
+  letter-spacing:2px;color:var(--gold);
   margin-top:8px;
 }
 
@@ -207,30 +221,37 @@ a{color:inherit}
 }
 .map-link:hover{background:#b58a4822}
 
-/* BALANCED FUNCTION CHAMBERS */
+/* ONE CONSISTENT FULL-SCREEN EVENT LAYOUT */
 .event-chamber{
-  min-height:0;
-  padding:16px 16px 18px;
-  justify-content:flex-start;
   flex:1;
+  min-height:0;
+  width:100%;
+  padding:clamp(12px,2.5svh,24px) 16px;
+  justify-content:center;
+  align-items:center;
+  gap:0;
 }
+
 .event-chamber h2{
-  margin:9px 0;
+  margin:clamp(5px,1.2svh,12px) 0;
   line-height:1.1;
 }
+
 .event-chamber .event-tagline{
-  margin:5px auto 12px;
-  line-height:1.55;
+  margin:4px auto clamp(10px,1.8svh,17px);
+  line-height:1.5;
   font-size:15px;
 }
+
 .event-chamber .panel{
   display:flex;
   flex-direction:column;
   align-items:center;
-  padding:16px 16px;
+  justify-content:center;
+  padding:clamp(12px,2svh,20px) 16px;
 }
 
-/* TIME HIGHLIGHTED AT TOP */
+/* TIME HIGHLIGHT */
 .event-chamber .event-time{
   order:-2;
   display:inline-block;
@@ -246,23 +267,34 @@ a{color:inherit}
   text-shadow:0 0 12px #e7c77e99;
   box-shadow:0 0 12px #e7c77e33;
 }
-.event-chamber .event-title{order:-1}
+
+.event-chamber .event-title{
+  order:-1;
+  margin:0 auto 8px;
+}
+
 .event-chamber .divine-image{
-  max-height:25svh;
+  max-height:clamp(105px,19svh,190px);
   width:100%;
   object-fit:contain;
-  margin:11px auto;
+  margin:9px auto;
 }
+
 .event-chamber .panel p{
   font-size:14px;
-  line-height:1.6;
-  margin:7px auto;
+  line-height:1.5;
+  margin:6px auto;
 }
-.event-chamber .goldline{margin:10px auto}
-.event-chamber .address-label{margin-top:10px}
+
+.event-chamber .goldline{
+  margin:10px auto;
+}
+.event-chamber .address-label{
+  margin-top:9px;
+}
 .event-chamber .event-address{
-  margin:6px auto 8px;
-  line-height:1.6;
+  margin:5px auto 7px;
+  line-height:1.55;
   font-size:12px;
 }
 .event-chamber .map-link{
@@ -270,6 +302,7 @@ a{color:inherit}
   padding:8px 12px;
 }
 
+/* REMOVE UNUSED NAVIGATION */
 .navigation{display:none!important}
 
 #pauseIndicator{
@@ -295,49 +328,103 @@ a{color:inherit}
   width:45px;height:45px;background:#21120f;color:var(--gold);
 }
 
-/* MOBILE BALANCED SPACING */
+/* MOBILE FULL-PAGE ALIGNMENT */
 @media(max-width:480px){
-  .chamber{padding:28px 17px}
-  .chamber p{font-size:15px}
-  .event-address{font-size:12px}
+  .topbar{
+    padding:17px 18px;
+  }
+
+  .chamber{
+    padding:22px 15px;
+  }
+
+  .chamber p{
+    font-size:15px;
+  }
 
   .event-chamber{
-    min-height:0;
-    padding:12px 12px 14px;
+    min-height:calc(100svh - 65px);
+    padding:12px 12px 16px;
+    justify-content:center;
   }
+
   .event-chamber h2{
-    margin:7px 0;
+    font-size:clamp(36px,9vw,52px);
+    margin:6px 0;
   }
+
   .event-chamber .event-tagline{
     font-size:14px;
-    margin:4px auto 9px;
+    line-height:1.45;
+    margin:3px auto 10px;
   }
+
   .event-chamber .panel{
-    padding:13px 12px;
+    padding:12px 11px;
   }
+
   .event-chamber .event-time{
     font-size:15px;
     padding:7px 18px;
-    margin-bottom:8px;
+    margin-bottom:9px;
   }
+
+  .event-chamber .event-title{
+    font-size:15px;
+    letter-spacing:1.5px;
+    margin-bottom:7px;
+  }
+
   .event-chamber .divine-image{
-    max-height:22svh;
+    max-height:clamp(100px,17svh,150px);
     margin:8px auto;
   }
+
   .event-chamber .panel p{
     font-size:13px;
-    line-height:1.5;
+    line-height:1.45;
+    margin:5px auto;
   }
+
+  .event-chamber .goldline{
+    margin:8px auto;
+  }
+
   .event-chamber .address-label{
-    margin-top:8px;
+    margin-top:7px;
   }
+
   .event-chamber .event-address{
     font-size:12px;
-    line-height:1.5;
-    margin:5px auto 6px;
+    line-height:1.45;
+    margin:4px auto 6px;
+  }
+
+  .event-chamber .map-link{
+    padding:7px 11px;
+    font-size:9px;
   }
 }
 
+/* SHORT PHONE SCREENS */
+@media(max-height:720px){
+  .event-chamber{
+    padding-top:8px;
+    padding-bottom:8px;
+  }
+
+  .event-chamber .event-tagline{
+    margin-bottom:7px;
+  }
+
+  .event-chamber .divine-image{
+    max-height:14svh;
+  }
+
+  .event-chamber .panel{
+    padding:9px 11px;
+  }
+}
 </style>
 </head>
 
@@ -404,7 +491,7 @@ a{color:inherit}
   </section>
 
   <!-- CHAMBER 4: GURU KIRTAN -->
-  <section class="chamber">
+  <section class="chamber event-chamber">
     <div class="eyebrow date-highlight">17 JANUARY 2027 · SUNDAY</div>
     <h2>Guru Kirtan</h2>
     <div class="panel">
@@ -424,7 +511,7 @@ a{color:inherit}
   </section>
 
   <!-- CHAMBER 5: GURU BHOJ -->
-  <section class="chamber">
+  <section class="chamber event-chamber">
     <div class="eyebrow date-highlight">17 JANUARY 2027 · SUNDAY</div>
     <h2>Guru Bhoj</h2>
     <div class="panel">
