@@ -205,27 +205,36 @@ a{color:inherit}
   letter-spacing:1.3px;
   transition:background .3s ease;
 }
-.map-link:hover{
-  background:#b58a4822;
-}
+.map-link:hover{background:#b58a4822}
 
-/* COMPACT EVENT LAYOUT – SANGEET ONWARDS */
+/* COMPACT FUNCTION CHAMBERS */
 .event-chamber{
-  padding:18px 16px 12px;
+  min-height:0;
+  padding:10px 14px 12px;
   justify-content:flex-start;
+  flex:1;
 }
 .event-chamber h2{
-  margin:8px 0;
+  margin:5px 0;
+  line-height:1.05;
 }
 .event-chamber .event-tagline{
-  margin:4px auto 12px;
+  margin:3px auto 8px;
+  line-height:1.4;
+  font-size:14px;
 }
 .event-chamber .panel{
-  padding:14px 15px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:10px 14px;
 }
+
+/* TIME IS ALWAYS AT THE TOP OF THE EVENT PANEL */
 .event-chamber .event-time{
+  order:-2;
   display:inline-block;
-  margin:5px auto 12px;
+  margin:0 auto 8px;
   padding:7px 18px;
   border:1px solid #d9b66b99;
   background:linear-gradient(
@@ -237,24 +246,28 @@ a{color:inherit}
   text-shadow:0 0 12px #e7c77e99;
   box-shadow:0 0 12px #e7c77e33;
 }
+.event-chamber .event-title{order:-1}
 .event-chamber .divine-image{
-  max-height:24svh;
+  max-height:17svh;
   width:100%;
   object-fit:contain;
-  margin:10px auto;
+  margin:7px auto;
 }
-.event-chamber .goldline{
-  margin:10px auto;
+.event-chamber .panel p{
+  font-size:13px;
+  line-height:1.45;
+  margin:5px auto;
 }
-.event-chamber .address-label{
-  margin-top:10px;
-}
+.event-chamber .goldline{margin:7px auto}
+.event-chamber .address-label{margin-top:7px}
 .event-chamber .event-address{
-  margin:5px auto 8px;
-  line-height:1.55;
+  margin:4px auto 5px;
+  line-height:1.4;
+  font-size:12px;
 }
 .event-chamber .map-link{
   margin-top:3px;
+  padding:7px 11px;
 }
 
 .navigation{display:none!important}
@@ -288,16 +301,33 @@ a{color:inherit}
   .event-address{font-size:12px}
 
   .event-chamber{
-    padding:15px 12px 10px;
+    min-height:0;
+    padding:8px 10px 10px;
+  }
+  .event-chamber .event-tagline{
+    font-size:13px;
+    margin:2px auto 6px;
   }
   .event-chamber .panel{
-    padding:12px;
+    padding:9px 10px;
+  }
+  .event-chamber .event-time{
+    font-size:15px;
+    padding:6px 16px;
+    margin-bottom:6px;
   }
   .event-chamber .divine-image{
-    max-height:22svh;
+    max-height:15svh;
+    margin:5px auto;
   }
-  .event-chamber p{
-    font-size:14px;
+  .event-chamber .address-label{margin-top:5px}
+  .event-chamber .event-address{
+    font-size:11px;
+    margin:3px auto 4px;
+  }
+  .event-chamber .map-link{
+    padding:6px 10px;
+    font-size:9px;
   }
 }
 </style>
@@ -413,8 +443,8 @@ a{color:inherit}
       Thodi masti, thoda pyaar… aaj naachega poora parivaar!
     </div>
     <div class="panel">
-      <div class="event-title">SANGEET / BAIRANA SAHIB</div>
       <div class="event-time">7:00 PM</div>
+      <div class="event-title">SANGEET / BAIRANA SAHIB</div>
       <img class="divine-image" src="sangeet.jpg.JPG"
         alt="Sangeet celebration">
       <p>An evening filled with music, dance and celebration.</p>
@@ -438,8 +468,8 @@ a{color:inherit}
       Le ke dil mein armaan hazaar, aa gaya dulha lekar apni baraat!
     </div>
     <div class="panel">
-      <div class="event-title">THE CELEBRATION BEGINS</div>
       <div class="event-time">3:30 PM</div>
+      <div class="event-title">THE CELEBRATION BEGINS</div>
       <div class="goldline"></div>
       <div class="address-label">VENUE · OUR RESIDENCE</div>
       <div class="event-address">
@@ -461,8 +491,8 @@ a{color:inherit}
       Do dil, ek vaada… aur saath nibhaane ka iraada!
     </div>
     <div class="panel">
-      <div class="event-title">A PROMISE OF FOREVER</div>
       <div class="event-time">7:00 PM</div>
+      <div class="event-title">A PROMISE OF FOREVER</div>
       <img class="divine-image" src="engagement-rings.jpg.JPG"
         alt="Engagement Rings">
       <div class="address-label">VENUE · BARODA BANQUET</div>
@@ -485,8 +515,8 @@ a{color:inherit}
       Saat phere, saat vachan, ek janam ka nahi… har janam ka bandhan.
     </div>
     <div class="panel">
-      <div class="event-title">THE SACRED UNION</div>
       <div class="event-time">10:30 PM</div>
+      <div class="event-title">THE SACRED UNION</div>
       <img class="divine-image" src="wedding-ceremony.jpg"
         alt="Sanjay and Kunica wedding ceremony">
       <div class="address-label">VENUE · BARODA BANQUET</div>
