@@ -4,176 +4,330 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#170b12">
+<meta name="theme-color" content="#101B35">
 <title>Sanjay & Dr. Kunica | A Royal Wedding</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --gold:#e7c77e;
-  --cream:#fff0d2;
-  --wine:#250d1b;
+  --gold:#D4AF6A;
+  --champagne:#F0DDB5;
+  --cream:#FFF8EA;
+  --navy:#101B35;
+  --royal:#192B4B;
+  --deep:#091224;
+  --muted:#A98A52;
 }
-*{box-sizing:border-box}
-body{
-  margin:0;background:#100b12;color:var(--cream);
+
+* {
+  box-sizing:border-box;
+}
+
+html,body {
+  margin:0;
+  width:100%;
+  min-height:100%;
+  overflow:hidden;
+}
+
+body {
+  background:var(--deep);
+  color:var(--cream);
   font-family:'Playfair Display',serif;
 }
-button{font-family:'Cinzel',serif;cursor:pointer}
-a{color:inherit}
 
-#intro{
-  min-height:100svh;display:grid;place-items:center;
-  position:relative;overflow:hidden;
-  background:#170b12 url('palace-doors.jpg.JPG') center/cover no-repeat;
+button {
+  font-family:'Cinzel',serif;
+  cursor:pointer;
 }
-#intro:after{
-  content:"";position:absolute;inset:0;
-  background:#09060966;pointer-events:none;
+
+a {
+  color:inherit;
 }
-.palace-doors{
-  position:absolute;inset:0;display:flex;
-  perspective:1800px;z-index:1;
+
+/* =========================
+   ROYAL PALACE ENTRANCE
+========================= */
+
+#intro {
+  position:fixed;
+  inset:0;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  background:var(--navy) url('palace-doors.jpg.JPG') center/cover no-repeat;
+  z-index:100;
 }
-.door{
-  width:50%;height:100%;
+
+#intro:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    135deg,
+    rgba(5,13,29,.45),
+    rgba(8,17,35,.20),
+    rgba(5,13,29,.65)
+  );
+  pointer-events:none;
+}
+
+.palace-doors {
+  position:absolute;
+  inset:0;
+  display:flex;
+  perspective:1800px;
+  z-index:1;
+}
+
+.door {
+  width:50%;
+  height:100%;
   background-image:url('palace-doors.jpg.JPG');
   background-size:200% 100%;
-  border:3px solid #c49a54;
-  box-shadow:inset 0 0 35px #000;
+  border:3px solid var(--gold);
+  box-shadow:inset 0 0 45px #000;
   transition:transform 3s cubic-bezier(.7,0,.2,1);
 }
-.door:first-child{background-position:left;transform-origin:left}
-.door:last-child{background-position:right;transform-origin:right}
-#intro.open .door:first-child{transform:rotateY(-110deg)}
-#intro.open .door:last-child{transform:rotateY(110deg)}
 
-.intro-content{
-  position:absolute;z-index:3;text-align:center;
-  text-shadow:0 3px 20px #000;padding:20px;
+.door:first-child {
+  background-position:left;
+  transform-origin:left;
 }
-.intro-content h1{
+
+.door:last-child {
+  background-position:right;
+  transform-origin:right;
+}
+
+#intro.open .door:first-child {
+  transform:rotateY(-110deg);
+}
+
+#intro.open .door:last-child {
+  transform:rotateY(110deg);
+}
+
+.intro-content {
+  position:absolute;
+  z-index:3;
+  text-align:center;
+  text-shadow:0 3px 25px #000;
+  padding:20px;
+  width:100%;
+}
+
+.intro-content h1 {
   font:clamp(55px,12vw,95px) 'Pinyon Script',cursive;
-  color:var(--gold);margin:15px 0;
-}
-.eyebrow{
-  font:11px 'Cinzel',serif;letter-spacing:4px;color:var(--gold);
+  color:var(--gold);
+  margin:15px 0;
 }
 
-/* GOLD GLITTER DATE HIGHLIGHT */
-.date-highlight{
-  display:inline-block;
-  padding:8px 13px;
-  border:1px solid #d9b66b88;
-  border-radius:3px;
+.eyebrow {
+  font:11px 'Cinzel',serif;
+  letter-spacing:4px;
+  color:var(--champagne);
+}
+
+.goldline {
+  width:100px;
+  border-top:1px solid var(--gold);
+  margin:22px auto;
+}
+
+.gold-button {
   background:linear-gradient(
-    110deg,#e7c77e22,#fff0d255,#e7c77e22
+    120deg,
+    #9B753E,
+    #F0DDB5,
+    #B18A4A
   );
-  color:#ffe6a6;
-  text-shadow:
-    0 0 5px #e7c77e,
-    0 0 12px #e7c77e99,
-    0 0 22px #e7c77e66;
-  box-shadow:0 0 12px #e7c77e33;
-  animation:dateGlitter 2.5s ease-in-out infinite;
-}
-@keyframes dateGlitter{
-  0%,100%{
-    text-shadow:0 0 5px #e7c77e,0 0 12px #e7c77e66;
-    box-shadow:0 0 8px #e7c77e22;
-  }
-  50%{
-    text-shadow:0 0 8px #fff0c2,0 0 18px #e7c77e,0 0 28px #e7c77e99;
-    box-shadow:0 0 18px #e7c77e66;
-  }
+  border:1px solid #F5E2B8;
+  color:#101B35;
+  padding:14px 24px;
+  letter-spacing:2px;
+  box-shadow:0 5px 25px #0005;
+  transition:.3s;
 }
 
-.goldline{
-  width:100px;border-top:1px solid var(--gold);margin:22px auto;
-}
-.gold-button{
-  background:linear-gradient(120deg,#a97836,#f1d28b,#a97836);
-  border:1px solid #f7df9f;color:#28170b;
-  padding:14px 24px;letter-spacing:2px;
+.gold-button:hover {
+  transform:translateY(-2px);
+  box-shadow:0 8px 30px #D4AF6A55;
 }
 
-#palace{
+/* =========================
+   MAIN PALACE
+========================= */
+
+#palace {
   display:none;
-  min-height:100svh;
-  background:radial-gradient(ellipse at top,#542a31,#180c16 75%);
-  position:relative;
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      #34496D 0%,
+      #192B4B 38%,
+      #101B35 72%,
+      #091224 100%
+    );
 }
-#palace.visible{
+
+#palace.visible {
+  display:block;
+}
+
+/* Subtle royal background details */
+
+#palace:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 15% 85%,#D4AF6A12,transparent 38%),
+    radial-gradient(ellipse at 90% 20%,#D4AF6A12,transparent 40%);
+}
+
+/* =========================
+   TOP BAR
+========================= */
+
+.topbar {
+  position:absolute;
+  z-index:5;
+  top:0;
+  left:0;
+  width:100%;
+  height:62px;
   display:flex;
-  flex-direction:column;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 22px;
+  border-bottom:1px solid #D4AF6A55;
+  background:rgba(8,18,37,.88);
+  backdrop-filter:blur(12px);
 }
 
-.topbar{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:17px 18px;border-bottom:1px solid #b58a4855;
-  background:#140a10;
-  flex-shrink:0;
+.brand {
+  font:17px 'Cinzel',serif;
+  color:var(--gold);
+  letter-spacing:3px;
 }
-.brand{font:17px 'Cinzel',serif;color:var(--gold)}
-.counter{font:11px 'Cinzel',serif;letter-spacing:2px;color:#d9bd83}
 
-.chamber{
+.counter {
+  font:10px 'Cinzel',serif;
+  letter-spacing:2px;
+  color:var(--champagne);
+}
+
+/* =========================
+   CHAMBER STRUCTURE
+========================= */
+
+.chamber {
   display:none;
-  flex:1;
-  min-height:70svh;
-  padding:35px 20px 25px;
+  position:absolute;
+  inset:62px 0 0;
+  width:100%;
+  height:auto;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:clamp(18px,4vh,38px) 18px;
   text-align:center;
   align-items:center;
   justify-content:center;
   flex-direction:column;
 }
-.chamber.active{
+
+.chamber.active {
   display:flex;
-  animation:fade 1.5s ease both;
-}
-@keyframes fade{
-  from{opacity:0;transform:translateY(8px)}
-  to{opacity:1;transform:translateY(0)}
+  animation:fade 1.2s ease both;
 }
 
-.chamber h2{
-  font:clamp(34px,8vw,60px) 'Pinyon Script',cursive;
-  color:var(--gold);font-weight:400;margin:16px 0;
+@keyframes fade {
+  from {
+    opacity:0;
+    transform:translateY(12px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
 }
-.chamber p{
-  max-width:570px;line-height:1.9;font-size:16px;
-  color:#f8e9d1;
+
+.chamber h2 {
+  font:clamp(38px,8vw,65px) 'Pinyon Script',cursive;
+  color:var(--gold);
+  font-weight:400;
+  margin:15px 0;
+  line-height:1.2;
+  text-shadow:0 3px 18px #0005;
 }
-.names{
+
+.chamber p {
+  max-width:570px;
+  line-height:1.9;
+  font-size:16px;
+  color:var(--cream);
+  margin:10px auto;
+}
+
+.names {
   font:clamp(65px,13vw,100px) 'Pinyon Script',cursive;
-  color:var(--gold);line-height:1.2;
+  color:var(--gold);
+  line-height:1.2;
 }
-.names small{
-  display:block;font:italic 25px 'Playfair Display',serif;color:var(--cream);
+
+.names small {
+  display:block;
+  font:italic 25px 'Playfair Display',serif;
+  color:var(--cream);
 }
-.panel{
+
+.panel {
   width:min(100%,570px);
-  padding:25px 18px;
-  border:1px solid #d3ad6688;
-  background:linear-gradient(140deg,#ffffff0b,#a9783619);
-  box-shadow:inset 0 0 35px #d5a9510c;
+  padding:clamp(20px,3vh,30px) 20px;
+  border:1px solid #D4AF6A88;
+  border-radius:4px;
+  background:linear-gradient(
+    145deg,
+    rgba(255,255,255,.075),
+    rgba(212,175,106,.045)
+  );
+  box-shadow:
+    0 12px 40px #0003,
+    inset 0 0 35px #D4AF6A0B;
+  backdrop-filter:blur(5px);
 }
-.divine-image{
-  display:block;width:100%;max-width:510px;height:auto;
-  max-height:48svh;object-fit:contain;margin:20px auto;
+
+.divine-image {
+  display:block;
+  width:100%;
+  max-width:510px;
+  height:auto;
+  max-height:42svh;
+  object-fit:contain;
+  margin:18px auto;
 }
-.chamber.active .divine-image{
+
+.chamber.active .divine-image {
   animation:cinematicZoom var(--duration,10s) ease-in-out both;
 }
-@keyframes cinematicZoom{
-  from{transform:scale(1)}
-  to{transform:scale(1.06)}
+
+@keyframes cinematicZoom {
+  from {transform:scale(1)}
+  to {transform:scale(1.06)}
 }
 
-/* EVENT ONE-LINERS */
-.event-tagline{
-  color:var(--gold);
+/* =========================
+   EVENT DETAILS
+========================= */
+
+.event-tagline {
+  color:var(--champagne);
   font:italic 16px 'Playfair Display',serif;
   line-height:1.7;
   margin:8px auto 20px;
@@ -182,246 +336,373 @@ a{color:inherit}
   text-shadow:0 2px 10px #000;
 }
 
-.event-title{
-  font:17px 'Cinzel',serif;
+.event-title {
+  font:16px 'Cinzel',serif;
   letter-spacing:2px;
   color:var(--gold);
 }
-.event-date{font-size:14px;line-height:2;color:var(--cream)}
-.event-time{
-  font:13px 'Cinzel',serif;
-  letter-spacing:2px;color:var(--gold);
+
+.event-date {
+  font-size:14px;
+  line-height:2;
+  color:var(--cream);
+}
+
+.event-time {
+  font:14px 'Cinzel',serif;
+  letter-spacing:2px;
+  color:var(--gold);
   margin-top:8px;
 }
 
-/* CLICKABLE VENUE ADDRESSES */
-.address-label{
+/* Date highlight */
+
+.date-highlight {
+  display:inline-block;
+  padding:8px 14px;
+  border:1px solid #D4AF6A99;
+  border-radius:3px;
+  background:linear-gradient(
+    110deg,
+    #D4AF6A22,
+    #F0DDB522,
+    #D4AF6A22
+  );
+  color:#F8E8C5;
+  text-shadow:
+    0 0 5px #D4AF6A,
+    0 0 14px #D4AF6A77;
+  box-shadow:0 0 13px #D4AF6A33;
+  animation:dateGlitter 2.5s ease-in-out infinite;
+}
+
+@keyframes dateGlitter {
+  0%,100% {
+    text-shadow:0 0 5px #D4AF6A;
+    box-shadow:0 0 8px #D4AF6A22;
+  }
+  50% {
+    text-shadow:0 0 9px #FFF0C8,0 0 22px #D4AF6A;
+    box-shadow:0 0 18px #D4AF6A66;
+  }
+}
+
+/* Venue details */
+
+.address-label {
   font:10px 'Cinzel',serif;
   letter-spacing:2px;
   color:var(--gold);
   margin-top:18px;
 }
-.event-address{
+
+.event-address {
   font-size:13px;
   line-height:1.8;
-  color:#e8d5b5;
+  color:#E7DCC5;
   margin:8px auto 12px;
   letter-spacing:.3px;
 }
-.map-link{
+
+.map-link {
   display:inline-block;
   margin-top:5px;
-  padding:9px 13px;
-  border:1px solid #b58a48;
-  color:var(--gold);
+  padding:10px 15px;
+  border:1px solid var(--gold);
+  border-radius:2px;
+  color:var(--champagne);
   text-decoration:none;
   font:10px 'Cinzel',serif;
   letter-spacing:1.3px;
-  transition:background .3s ease;
+  transition:all .3s ease;
 }
-.map-link:hover{background:#b58a4822}
 
-/* ONE CONSISTENT FULL-SCREEN EVENT LAYOUT */
-.event-chamber{
-  flex:1;
-  min-height:0;
-  width:100%;
-  padding:clamp(12px,2.5svh,24px) 16px;
+.map-link:hover {
+  background:#D4AF6A22;
+  box-shadow:0 0 15px #D4AF6A33;
+}
+
+/* =========================
+   FULL-PAGE EVENT LAYOUT
+========================= */
+
+.event-chamber {
+  padding:clamp(12px,2.5vh,25px) 16px;
   justify-content:center;
   align-items:center;
   gap:0;
 }
 
-.event-chamber h2{
-  margin:clamp(5px,1.2svh,12px) 0;
+.event-chamber h2 {
+  margin:clamp(5px,1.2vh,12px) 0;
   line-height:1.1;
 }
 
-.event-chamber .event-tagline{
-  margin:4px auto clamp(10px,1.8svh,17px);
+.event-chamber .event-tagline {
+  margin:4px auto clamp(10px,1.8vh,17px);
   line-height:1.5;
   font-size:15px;
 }
 
-.event-chamber .panel{
+.event-chamber .panel {
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  padding:clamp(12px,2svh,20px) 16px;
+  padding:clamp(12px,2vh,20px) 16px;
 }
 
-/* TIME HIGHLIGHT */
-.event-chamber .event-time{
+/* Highlight event time */
+
+.event-chamber .event-time {
   order:-2;
   display:inline-block;
   margin:0 auto 10px;
   padding:8px 20px;
-  border:1px solid #d9b66b99;
+  border:1px solid #D4AF6A99;
   background:linear-gradient(
-    110deg,#e7c77e22,#fff0d255,#e7c77e22
+    110deg,
+    #D4AF6A22,
+    #F0DDB522,
+    #D4AF6A22
   );
-  color:#ffe6a6;
+  color:#F8E8C5;
   font-size:16px;
   letter-spacing:2px;
-  text-shadow:0 0 12px #e7c77e99;
-  box-shadow:0 0 12px #e7c77e33;
+  text-shadow:0 0 12px #D4AF6A99;
+  box-shadow:0 0 12px #D4AF6A33;
 }
 
-.event-chamber .event-title{
+.event-chamber .event-title {
   order:-1;
   margin:0 auto 8px;
 }
 
-.event-chamber .divine-image{
-  max-height:clamp(105px,19svh,190px);
+.event-chamber .divine-image {
+  max-height:clamp(105px,19vh,190px);
   width:100%;
   object-fit:contain;
   margin:9px auto;
 }
 
-.event-chamber .panel p{
+.event-chamber .panel p {
   font-size:14px;
   line-height:1.5;
   margin:6px auto;
 }
 
-.event-chamber .goldline{
+.event-chamber .goldline {
   margin:10px auto;
 }
-.event-chamber .address-label{
+
+.event-chamber .address-label {
   margin-top:9px;
 }
-.event-chamber .event-address{
+
+.event-chamber .event-address {
   margin:5px auto 7px;
   line-height:1.55;
   font-size:12px;
 }
-.event-chamber .map-link{
+
+.event-chamber .map-link {
   margin-top:4px;
   padding:8px 12px;
 }
 
-/* REMOVE UNUSED NAVIGATION */
-.navigation{display:none!important}
+/* =========================
+   PAUSE SCREEN
+========================= */
 
-#pauseIndicator{
-  position:fixed;inset:0;z-index:8;
-  display:none;align-items:center;justify-content:center;
-  pointer-events:none;background:#0005;
-  font:13px 'Cinzel',serif;letter-spacing:3px;
-  color:var(--gold);text-shadow:0 2px 12px #000;
-}
-#palace.paused ~ #pauseIndicator{display:flex}
-
-.replay-button{
-  display:none;margin:25px auto;
-  background:linear-gradient(120deg,#a97836,#f1d28b,#a97836);
-  border:1px solid #f7df9f;color:#28170b;
-  padding:14px 25px;letter-spacing:2px;
-}
-#palace.finished .replay-button{display:block}
-
-.music{
-  position:fixed;right:15px;bottom:25px;z-index:10;
-  border:1px solid var(--gold);border-radius:50%;
-  width:45px;height:45px;background:#21120f;color:var(--gold);
+.navigation {
+  display:none!important;
 }
 
-/* MOBILE FULL-PAGE ALIGNMENT */
-@media(max-width:480px){
-  .topbar{
-    padding:17px 18px;
+#pauseIndicator {
+  position:fixed;
+  inset:0;
+  z-index:8;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  pointer-events:none;
+  background:#050D1D77;
+  font:13px 'Cinzel',serif;
+  letter-spacing:3px;
+  color:var(--gold);
+  text-shadow:0 2px 12px #000;
+  backdrop-filter:blur(2px);
+}
+
+#palace.paused ~ #pauseIndicator {
+  display:flex;
+}
+
+/* =========================
+   REPLAY
+========================= */
+
+.replay-button {
+  display:none;
+  margin:25px auto;
+  background:linear-gradient(
+    120deg,
+    #9B753E,
+    #F0DDB5,
+    #B18A4A
+  );
+  border:1px solid #F5E2B8;
+  color:#101B35;
+  padding:14px 25px;
+  letter-spacing:2px;
+  box-shadow:0 5px 20px #0003;
+}
+
+#palace.finished .replay-button {
+  display:block;
+}
+
+/* =========================
+   MUSIC CONTROL
+========================= */
+
+.music {
+  position:fixed;
+  right:18px;
+  bottom:22px;
+  z-index:10;
+  border:1px solid var(--gold);
+  border-radius:50%;
+  width:46px;
+  height:46px;
+  background:#101B35;
+  color:var(--gold);
+  font-size:19px;
+  box-shadow:0 4px 18px #0005;
+}
+
+/* =========================
+   MOBILE ALIGNMENT
+========================= */
+
+@media(max-width:480px) {
+  .topbar {
+    padding:15px 18px;
+    height:58px;
   }
 
-  .chamber{
-    padding:22px 15px;
+  .brand {
+    font-size:16px;
   }
 
-  .chamber p{
+  .counter {
+    font-size:9px;
+    letter-spacing:1.5px;
+  }
+
+  .chamber {
+    inset:58px 0 0;
+    padding:20px 15px;
+  }
+
+  .chamber h2 {
+    font-size:clamp(38px,9vw,54px);
+    margin:9px 0;
+  }
+
+  .chamber p {
     font-size:15px;
+    line-height:1.7;
   }
 
-  .event-chamber{
-    min-height:calc(100svh - 65px);
+  .names {
+    font-size:clamp(65px,14vw,90px);
+  }
+
+  .panel {
+    padding:20px 14px;
+  }
+
+  .event-chamber {
     padding:12px 12px 16px;
     justify-content:center;
   }
 
-  .event-chamber h2{
+  .event-chamber h2 {
     font-size:clamp(36px,9vw,52px);
     margin:6px 0;
   }
 
-  .event-chamber .event-tagline{
+  .event-chamber .event-tagline {
     font-size:14px;
     line-height:1.45;
     margin:3px auto 10px;
   }
 
-  .event-chamber .panel{
+  .event-chamber .panel {
     padding:12px 11px;
   }
 
-  .event-chamber .event-time{
+  .event-chamber .event-time {
     font-size:15px;
     padding:7px 18px;
     margin-bottom:9px;
   }
 
-  .event-chamber .event-title{
-    font-size:15px;
+  .event-chamber .event-title {
+    font-size:14px;
     letter-spacing:1.5px;
     margin-bottom:7px;
   }
 
-  .event-chamber .divine-image{
-    max-height:clamp(100px,17svh,150px);
+  .event-chamber .divine-image {
+    max-height:clamp(100px,17vh,150px);
     margin:8px auto;
   }
 
-  .event-chamber .panel p{
+  .event-chamber .panel p {
     font-size:13px;
     line-height:1.45;
     margin:5px auto;
   }
 
-  .event-chamber .goldline{
+  .event-chamber .goldline {
     margin:8px auto;
   }
 
-  .event-chamber .address-label{
+  .event-chamber .address-label {
     margin-top:7px;
   }
 
-  .event-chamber .event-address{
+  .event-chamber .event-address {
     font-size:12px;
     line-height:1.45;
     margin:4px auto 6px;
   }
 
-  .event-chamber .map-link{
+  .event-chamber .map-link {
     padding:7px 11px;
     font-size:9px;
   }
 }
 
 /* SHORT PHONE SCREENS */
-@media(max-height:720px){
-  .event-chamber{
+
+@media(max-height:720px) {
+  .event-chamber {
     padding-top:8px;
     padding-bottom:8px;
   }
 
-  .event-chamber .event-tagline{
+  .event-chamber .event-tagline {
     margin-bottom:7px;
   }
 
-  .event-chamber .divine-image{
-    max-height:14svh;
+  .event-chamber .divine-image {
+    max-height:14vh;
   }
 
-  .event-chamber .panel{
+  .event-chamber .panel {
     padding:9px 11px;
   }
 }
@@ -431,18 +712,22 @@ a{color:inherit}
 <body>
 
 <!-- ROYAL PALACE ENTRANCE -->
+
 <div id="intro">
   <div class="palace-doors">
     <div class="door"></div>
     <div class="door"></div>
   </div>
+
   <div class="intro-content">
     <div class="eyebrow">A ROYAL CELEBRATION OF LOVE</div>
     <h1>Sanjay & Dr. Kunica</h1>
     <div class="goldline"></div>
     <div class="eyebrow">18 JANUARY 2027</div>
     <br><br>
-    <button class="gold-button" onclick="enterPalace()">ENTER THE PALACE ✦</button>
+    <button class="gold-button" onclick="enterPalace()">
+      ENTER THE PALACE ✦
+    </button>
   </div>
 </div>
 
@@ -454,6 +739,7 @@ a{color:inherit}
   </header>
 
   <!-- CHAMBER 1: DIVINE BLESSINGS -->
+
   <section class="chamber active">
     <div class="eyebrow">WITH DIVINE BLESSINGS</div>
     <h2>Shiv & Parvati</h2>
@@ -467,6 +753,7 @@ a{color:inherit}
   </section>
 
   <!-- CHAMBER 2: WELCOME -->
+
   <section class="chamber">
     <div class="eyebrow">A NEW CHAPTER BEGINS</div>
     <h2>With immense joy</h2>
@@ -478,6 +765,7 @@ a{color:inherit}
   </section>
 
   <!-- CHAMBER 3: FAMILY -->
+
   <section class="chamber">
     <div class="eyebrow">WITH THE BLESSINGS OF</div>
     <h2>Our Families</h2>
@@ -491,6 +779,7 @@ a{color:inherit}
   </section>
 
   <!-- CHAMBER 4: GURU KIRTAN -->
+
   <section class="chamber event-chamber">
     <div class="eyebrow date-highlight">17 JANUARY 2027 · SUNDAY</div>
     <h2>Guru Kirtan</h2>
@@ -511,6 +800,7 @@ a{color:inherit}
   </section>
 
   <!-- CHAMBER 5: GURU BHOJ -->
+
   <section class="chamber event-chamber">
     <div class="eyebrow date-highlight">17 JANUARY 2027 · SUNDAY</div>
     <h2>Guru Bhoj</h2>
@@ -531,6 +821,7 @@ a{color:inherit}
   </section>
 
   <!-- CHAMBER 6: SANGEET -->
+
   <section class="chamber event-chamber">
     <div class="eyebrow date-highlight">17 JANUARY 2027 · SUNDAY</div>
     <h2>Sangeet</h2>
@@ -556,6 +847,7 @@ a{color:inherit}
   </section>
 
   <!-- CHAMBER 7: BARAAT -->
+
   <section class="chamber event-chamber">
     <div class="eyebrow date-highlight">18 JANUARY 2027 · MONDAY</div>
     <h2>The Baraat</h2>
@@ -579,6 +871,7 @@ a{color:inherit}
   </section>
 
   <!-- CHAMBER 8: ENGAGEMENT -->
+
   <section class="chamber event-chamber">
     <div class="eyebrow date-highlight">18 JANUARY 2027 · MONDAY</div>
     <h2>Engagement</h2>
@@ -603,6 +896,7 @@ a{color:inherit}
   </section>
 
   <!-- CHAMBER 9: WEDDING -->
+
   <section class="chamber event-chamber">
     <div class="eyebrow date-highlight">18 JANUARY 2027 · MONDAY</div>
     <h2>The Wedding</h2>
@@ -627,6 +921,7 @@ a{color:inherit}
   </section>
 
   <!-- CHAMBER 10: VENUE -->
+
   <section class="chamber">
     <div class="eyebrow">THE WEDDING VENUE</div>
     <h2>Baroda Banquet</h2>
@@ -636,6 +931,7 @@ a{color:inherit}
   </section>
 
   <!-- CHAMBER 11: CLOSING -->
+
   <section class="chamber">
     <div class="eyebrow">YOUR PRESENCE IS OUR PRESENT</div>
     <h2>With Love</h2>
@@ -672,6 +968,7 @@ const palace = document.getElementById('palace');
 const audio = document.getElementById('audio');
 
 /* DISPLAY TIME FOR EACH CHAMBER IN SECONDS */
+
 const durations = [
   6,  // 1. Shiv & Parvati
   7,  // 2. Welcome
@@ -695,7 +992,10 @@ function render() {
   document.getElementById('counter').textContent =
     `CHAMBER ${current + 1} / ${chambers.length}`;
 
-  palace.classList.toggle('finished', current === chambers.length - 1);
+  palace.classList.toggle(
+    'finished',
+    current === chambers.length - 1
+  );
 }
 
 function scheduleNext() {
@@ -803,6 +1103,7 @@ function replayInvitation() {
 
 /* TAP ANYWHERE TO PAUSE OR RESUME.
    MAP LINKS AND BUTTONS KEEP THEIR OWN ACTIONS. */
+
 palace.addEventListener('click', (event) => {
   if (event.target.closest('button, a')) return;
   togglePlayback();
