@@ -20,9 +20,7 @@
   --muted:#A98A52;
 }
 
-* {
-  box-sizing:border-box;
-}
+* { box-sizing:border-box; }
 
 html,body {
   margin:0;
@@ -42,9 +40,7 @@ button {
   cursor:pointer;
 }
 
-a {
-  color:inherit;
-}
+a { color:inherit; }
 
 /* =========================
    ROYAL PALACE ENTRANCE
@@ -175,9 +171,7 @@ a {
     );
 }
 
-#palace.visible {
-  display:block;
-}
+#palace.visible { display:block; }
 
 #palace:before {
   content:"";
@@ -228,7 +222,7 @@ a {
 .chamber {
   display:none;
   position:absolute;
-  inset:62px 0 100px;
+  inset:62px 0 92px;
   width:100%;
   height:auto;
   overflow-y:auto;
@@ -316,8 +310,8 @@ a {
 }
 
 @keyframes cinematicZoom {
-  from {transform:scale(1)}
-  to {transform:scale(1.06)}
+  from { transform:scale(1); }
+  to { transform:scale(1.06); }
 }
 
 /* =========================
@@ -483,13 +477,9 @@ a {
   margin:6px auto;
 }
 
-.event-chamber .goldline {
-  margin:10px auto;
-}
+.event-chamber .goldline { margin:10px auto; }
 
-.event-chamber .address-label {
-  margin-top:9px;
-}
+.event-chamber .address-label { margin-top:9px; }
 
 .event-chamber .event-address {
   margin:5px auto 7px;
@@ -551,14 +541,14 @@ a {
 }
 
 /* =========================
-   PREVIOUS / NEXT NAVIGATION
+   NEW: PREVIOUS / NEXT / DOTS
 ========================= */
 
-#navigation {
+.navigation {
   position:fixed;
   z-index:7;
-  bottom:0;
   left:0;
+  bottom:0;
   width:100%;
   padding:9px 12px 12px;
   display:flex;
@@ -568,16 +558,21 @@ a {
   background:linear-gradient(
     to top,
     rgba(5,13,29,.97),
-    rgba(5,13,29,.82),
+    rgba(5,13,29,.85),
     transparent
   );
 }
 
-#navDots {
+.nav-progress {
+  font:9px 'Cinzel',serif;
+  color:var(--gold);
+  letter-spacing:2px;
+}
+
+.nav-dots {
   display:flex;
   justify-content:center;
   align-items:center;
-  flex-wrap:wrap;
   gap:7px;
 }
 
@@ -610,7 +605,7 @@ a {
   padding:9px 17px;
   border:1px solid var(--gold);
   border-radius:3px;
-  background:rgba(16,27,53,.9);
+  background:rgba(16,27,53,.95);
   color:var(--champagne);
   font:10px 'Cinzel',serif;
   letter-spacing:2px;
@@ -625,12 +620,6 @@ a {
 .nav-button:disabled {
   opacity:.3;
   cursor:not-allowed;
-}
-
-.nav-progress {
-  font:9px 'Cinzel',serif;
-  color:var(--gold);
-  letter-spacing:2px;
 }
 
 /* =========================
@@ -662,9 +651,7 @@ a {
     height:58px;
   }
 
-  .brand {
-    font-size:16px;
-  }
+  .brand { font-size:16px; }
 
   .counter {
     font-size:9px;
@@ -672,7 +659,7 @@ a {
   }
 
   .chamber {
-    inset:58px 0 108px;
+    inset:58px 0 105px;
     padding:20px 15px;
   }
 
@@ -690,9 +677,7 @@ a {
     font-size:clamp(65px,14vw,90px);
   }
 
-  .panel {
-    padding:20px 14px;
-  }
+  .panel { padding:20px 14px; }
 
   .event-chamber {
     padding:12px 12px 16px;
@@ -710,9 +695,7 @@ a {
     margin:3px auto 10px;
   }
 
-  .event-chamber .panel {
-    padding:12px 11px;
-  }
+  .event-chamber .panel { padding:12px 11px; }
 
   .event-chamber .event-time {
     font-size:15px;
@@ -737,13 +720,9 @@ a {
     margin:5px auto;
   }
 
-  .event-chamber .goldline {
-    margin:8px auto;
-  }
+  .event-chamber .goldline { margin:8px auto; }
 
-  .event-chamber .address-label {
-    margin-top:7px;
-  }
+  .event-chamber .address-label { margin-top:7px; }
 
   .event-chamber .event-address {
     font-size:12px;
@@ -756,23 +735,19 @@ a {
     font-size:9px;
   }
 
-  #navigation {
+  .navigation {
     padding:7px 8px 10px;
     gap:7px;
   }
 
-  #navDots {
-    gap:6px;
-  }
+  .nav-dots { gap:6px; }
 
   .nav-dot {
     width:6px;
     height:6px;
   }
 
-  .nav-dot.active {
-    width:18px;
-  }
+  .nav-dot.active { width:18px; }
 
   .nav-button {
     min-width:105px;
@@ -796,17 +771,11 @@ a {
     padding-bottom:8px;
   }
 
-  .event-chamber .event-tagline {
-    margin-bottom:7px;
-  }
+  .event-chamber .event-tagline { margin-bottom:7px; }
 
-  .event-chamber .divine-image {
-    max-height:14vh;
-  }
+  .event-chamber .divine-image { max-height:14vh; }
 
-  .event-chamber .panel {
-    padding:9px 11px;
-  }
+  .event-chamber .panel { padding:9px 11px; }
 }
 </style>
 </head>
@@ -1047,31 +1016,31 @@ a {
     </button>
   </section>
 
+  <!-- NEW NAVIGATION -->
+
+  <div class="navigation" id="navigation">
+
+    <div class="nav-progress" id="navProgress">
+      CHAMBER 01 OF 11
+    </div>
+
+    <div class="nav-dots" id="navDots"></div>
+
+    <div class="nav-buttons">
+      <button class="nav-button" id="prevButton"
+        onclick="previousChamber()" disabled>
+        ← PREVIOUS
+      </button>
+
+      <button class="nav-button" id="nextButton"
+        onclick="nextChamber()">
+        NEXT →
+      </button>
+    </div>
+
+  </div>
+
 </main>
-
-<!-- PREVIOUS / NEXT NAVIGATION -->
-
-<div id="navigation">
-
-  <div class="nav-progress" id="navProgress">
-    CHAMBER 01 OF 11
-  </div>
-
-  <div id="navDots"></div>
-
-  <div class="nav-buttons">
-    <button class="nav-button" id="prevButton"
-      onclick="previousChamber()" disabled>
-      ← PREVIOUS
-    </button>
-
-    <button class="nav-button" id="nextButton"
-      onclick="nextChamber()">
-      NEXT →
-    </button>
-  </div>
-
-</div>
 
 <div id="pauseIndicator">Ⅱ &nbsp; PAUSED · TAP TO RESUME</div>
 
@@ -1099,7 +1068,7 @@ const navDots = document.getElementById('navDots');
 const prevButton = document.getElementById('prevButton');
 const nextButton = document.getElementById('nextButton');
 
-/* DISPLAY TIME FOR EACH CHAMBER IN SECONDS */
+/* ORIGINAL DISPLAY TIMES FOR EACH CHAMBER */
 
 const durations = [
   6,  // 1. Shiv & Parvati
@@ -1115,16 +1084,15 @@ const durations = [
   0   // 11. Closing - stays until Replay
 ];
 
-/* CREATE THE 11 NAVIGATION DOTS */
+/* CREATE NAVIGATION DOTS */
 
 chambers.forEach((chamber, index) => {
   const dot = document.createElement('button');
 
   dot.className = 'nav-dot';
-  dot.setAttribute(
-    'aria-label',
-    'Go to chamber ' + (index + 1)
-  );
+  dot.type = 'button';
+  dot.setAttribute('aria-label', 'Go to chamber ' + (index + 1));
+  dot.title = 'Chamber ' + (index + 1);
 
   dot.addEventListener('click', () => {
     goToChamber(index);
@@ -1133,7 +1101,7 @@ chambers.forEach((chamber, index) => {
   navDots.appendChild(dot);
 });
 
-/* UPDATE CHAMBER DISPLAY */
+/* UPDATE THE CURRENT CHAMBER */
 
 function render() {
   chambers.forEach((c, i) => {
@@ -1149,6 +1117,7 @@ function render() {
 
   document.querySelectorAll('.nav-dot').forEach((dot, i) => {
     dot.classList.toggle('active', i === current);
+    dot.setAttribute('aria-current', i === current ? 'step' : 'false');
   });
 
   prevButton.disabled = current === 0;
@@ -1182,7 +1151,6 @@ function scheduleNext() {
 
   timer = setTimeout(() => {
     current++;
-
     remaining = durations[current] * 1000;
 
     render();
@@ -1190,11 +1158,11 @@ function scheduleNext() {
     if (current === chambers.length - 1) {
       playing = false;
       audio.pause();
+      timer = null;
       return;
     }
 
     scheduleNext();
-
   }, remaining);
 }
 
@@ -1237,7 +1205,7 @@ function togglePlayback() {
   }
 }
 
-/* MANUAL NAVIGATION TO ANY CHAMBER */
+/* MANUAL NAVIGATION */
 
 function goToChamber(index) {
   if (!started || index < 0 || index >= chambers.length) return;
@@ -1249,11 +1217,12 @@ function goToChamber(index) {
 
   current = index;
 
-  // Reset countdown to the selected chamber's original duration.
+  // Restart using this chamber's original duration.
   remaining = durations[current] * 1000;
 
   render();
 
+  // Closing chamber remains visible until Replay.
   if (current === chambers.length - 1) {
     playing = false;
     audio.pause();
@@ -1261,6 +1230,7 @@ function goToChamber(index) {
     return;
   }
 
+  // Preserve pause state during manual navigation.
   if (wasPaused) {
     playing = false;
     audio.pause();
@@ -1275,6 +1245,8 @@ function goToChamber(index) {
 /* NEXT BUTTON */
 
 function nextChamber() {
+  if (!started) return;
+
   if (current === chambers.length - 1) {
     replayInvitation();
     return;
@@ -1286,9 +1258,9 @@ function nextChamber() {
 /* PREVIOUS BUTTON */
 
 function previousChamber() {
-  if (current > 0) {
-    goToChamber(current - 1);
-  }
+  if (!started || current === 0) return;
+
+  goToChamber(current - 1);
 }
 
 /* ENTER PALACE */
@@ -1299,6 +1271,7 @@ function enterPalace() {
   const intro = document.getElementById('intro');
   intro.classList.add('open');
 
+  // Music starts only after the visitor taps Enter.
   audio.play().catch(() => {});
 
   setTimeout(() => {
@@ -1359,7 +1332,7 @@ function replayInvitation() {
 }
 
 /* TAP ANYWHERE TO PAUSE OR RESUME.
-   NAVIGATION BUTTONS, DOTS AND MAP LINKS KEEP THEIR OWN ACTIONS. */
+   BUTTONS AND MAP LINKS KEEP THEIR OWN ACTIONS. */
 
 palace.addEventListener('click', (event) => {
   if (event.target.closest('button, a')) return;
